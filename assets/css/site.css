@@ -590,31 +590,14 @@ main { overflow-x: clip; }
 .pubr-bg {
 	position: absolute; z-index: -1; inset: -16% -5%; overflow: hidden; pointer-events: none;
 	background:
-		radial-gradient(46% 62% at 50% 50%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0) 75%),
-		radial-gradient(30% 70% at 6% 45%, rgba(61, 149, 239, 0.55), rgba(61, 149, 239, 0) 72%),
-		radial-gradient(28% 70% at 96% 55%, rgba(241, 234, 95, 0.6), rgba(241, 234, 95, 0) 72%),
-		radial-gradient(26% 60% at 34% 8%, rgba(194, 174, 255, 0.45), rgba(194, 174, 255, 0) 72%),
-		radial-gradient(28% 60% at 62% 96%, rgba(120, 226, 240, 0.45), rgba(120, 226, 240, 0) 72%),
-		radial-gradient(22% 55% at 80% 10%, rgba(156, 201, 255, 0.5), rgba(156, 201, 255, 0) 72%),
-		radial-gradient(22% 55% at 22% 95%, rgba(241, 234, 95, 0.3), rgba(241, 234, 95, 0) 72%),
-		linear-gradient(100deg, #e3eeff 0%, #f4f8ff 40%, #f6f8f2 70%, #fbf8dc 100%);
+		radial-gradient(50% 70% at 50% 50%, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0) 80%),
+		linear-gradient(100deg, rgba(42, 120, 222, 0.07) 0%, rgba(156, 201, 255, 0.06) 45%, rgba(216, 201, 52, 0.07) 100%);
 	-webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%), linear-gradient(180deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
 	-webkit-mask-composite: source-in;
 	mask-image: linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%), linear-gradient(180deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
 	mask-composite: intersect;
 }
 .pubr-art { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; }
-.pw { transform-box: fill-box; transform-origin: center; animation: pw-drift 18s ease-in-out infinite alternate; }
-.pw-b { animation-duration: 22s; animation-delay: -6s; }
-.pw-c { animation-duration: 26s; animation-delay: -3s; }
-.pw-d { animation-duration: 20s; animation-delay: -9s; }
-.pw-e { animation-duration: 24s; animation-delay: -12s; }
-.pw-f { animation-duration: 28s; animation-delay: -4s; }
-.pw-g { animation: pw-sway 24s ease-in-out infinite alternate; }
-.pw-h { animation: pw-sway 30s ease-in-out infinite alternate-reverse; }
-@keyframes pw-drift { from { transform: translate(-40px, -10px) scale(1); } to { transform: translate(50px, 12px) scale(1.12); } }
-@keyframes pw-sway { from { transform: translateX(-60px); } to { transform: translateX(60px); } }
-
 .pubr-spark {
 	position: absolute; z-index: -1; width: var(--s); height: var(--s); border-radius: 50%;
 	background: radial-gradient(circle, rgba(255, 255, 255, 0.9) 0%, rgba(241, 234, 95, 0.6) 40%, rgba(241, 234, 95, 0) 72%);

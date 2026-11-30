@@ -222,8 +222,8 @@
 	});
 
 	/* ---------- 5. Helpers ---------- */
-	if (reduceMotion) {   // stop the moving photons on the research map
-		document.querySelectorAll(".netmap animateMotion").forEach(function (a) { a.parentNode.removeChild(a); });
+	if (reduceMotion) {   // keep the threads and dots behind the publisher logos still
+		document.querySelectorAll(".pubr-art animate").forEach(function (a) { a.parentNode.removeChild(a); });
 	}
 	var year = document.querySelector("[data-year]");
 	if (year) year.textContent = new Date().getFullYear();
