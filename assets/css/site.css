@@ -427,16 +427,14 @@ main :focus-visible { outline-color: var(--azure); }
 	background: linear-gradient(160deg, var(--cobalt), var(--bright)); -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 
-.refs-title { margin: 2.6rem 0 1.1rem; font-size: 1.3rem; }
-.ref-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.95rem; }
-.ref-list li { display: grid; grid-template-columns: 2.2rem minmax(0, 1fr); gap: 0.4rem; align-items: baseline; }
-.ref-n { color: var(--cobalt); font: 600 0.9rem var(--sans); }
-.ref-title { font-family: var(--sans); font-size: 0.96rem; font-weight: 600; line-height: 1.45; color: var(--ink); text-decoration: none; }
+.refs-title { margin: 2.4rem 0 0.9rem; font-size: 1.25rem; }
+.ref-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.7rem; }
+.ref-list li { line-height: 1.4; }
+.ref-title { display: block; font-family: var(--sans); font-size: 0.94rem; font-weight: 600; line-height: 1.4; color: var(--ink); text-decoration: none; }
 .ref-title:hover { color: var(--cobalt); text-decoration: underline; }
 .ref-title svg { display: inline-block; width: 0.72em; height: 0.72em; margin-left: 0.3em; color: var(--azure); }
-.ref-authors { margin: 0.2rem 0 0 !important; color: var(--muted); font-size: 0.98rem !important; line-height: 1.5 !important; }
-.ref-authors strong { color: var(--ink); font-weight: 600; }
-.ref-journal { margin: 0.1rem 0 0 !important; color: var(--cobalt); font-style: italic; font-size: 0.98rem !important; line-height: 1.5 !important; }
+.article .ref-authors { margin: 0.1rem 0 0; color: var(--muted); font-size: 0.95rem; line-height: 1.4; }
+.article .ref-journal { margin: 0; color: var(--cobalt); font-style: italic; font-size: 0.95rem; line-height: 1.4; }
 
 .theme-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-top: clamp(2.5rem, 5vw, 3.5rem); }
 .next-theme {
