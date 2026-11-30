@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
+  <!-- shoulders and sweater -->
+  <path d="M38 500C42 392 112 330 200 330s158 62 162 170z" fill="#fbf8d4"/>
+  <path d="M160 318h80v30c0 22-18 38-40 38s-40-16-40-38z" fill="#c4dcfb"/>
+  <path d="M152 334c10 30 28 46 48 46s38-16 48-46l14 8c-10 40-34 60-62 60s-52-20-62-60z" fill="#e3d73a"/>
+  <!-- head -->
+  <ellipse cx="200" cy="208" rx="74" ry="86" fill="#c4dcfb"/>
+  <ellipse cx="127" cy="214" rx="12" ry="20" fill="#b3d2fa"/>
+  <ellipse cx="273" cy="214" rx="12" ry="20" fill="#b3d2fa"/>
+  <!-- side-parted hair -->
+  <path d="M122 214c-14-80 28-124 84-122 54 2 90 40 76 120-4-26-12-46-24-58-40 4-86-6-112-34-12 22-18 54-24 94z" fill="#0b2a6b"/>
+  <path d="M176 104c18 22 52 34 88 40" fill="none" stroke="#1546b0" stroke-width="6" stroke-linecap="round"/>
+</svg>
