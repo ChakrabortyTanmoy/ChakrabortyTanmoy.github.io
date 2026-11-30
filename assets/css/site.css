@@ -552,24 +552,33 @@ main { overflow-x: clip; }
 .about-band {
 	position: relative; overflow: hidden; isolation: isolate; border-radius: 32px;
 	min-height: 30rem; display: flex; align-items: center; padding: clamp(2.5rem, 6vw, 5rem);
-	background: var(--paper) url("../../images/lab-photo-tint.jpg") right center / cover no-repeat;
-	box-shadow: 0 40px 80px -55px rgba(11, 42, 107, 0.6);
+	background: linear-gradient(115deg, #f4f8ff 0%, #ecf3ff 40%, #dce9fd 75%, #cfe0fb 100%);
 }
+/* the photo: faint, cool, and fading out towards the text */
+.about-band::after {
+	content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 32%; z-index: -2;
+	background: url("../../images/lab-photo-tint.jpg") center / cover no-repeat;
+	opacity: 0.55; filter: saturate(0.75);
+	-webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.6) 35%, #000 70%);
+	mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.6) 35%, #000 70%);
+}
+/* soft cool light over everything */
 .about-band::before {
 	content: ""; position: absolute; inset: 0; z-index: -1;
 	background:
-		linear-gradient(90deg, #f5f8ff 0%, #f5f8ff 34%, rgba(245, 248, 255, 0.88) 50%, rgba(232, 241, 255, 0.35) 70%, rgba(232, 241, 255, 0) 88%),
-		linear-gradient(200deg, rgba(42, 120, 222, 0.35) 0%, rgba(42, 120, 222, 0) 45%),
-		linear-gradient(330deg, rgba(120, 226, 240, 0.28) 0%, rgba(120, 226, 240, 0) 40%);
+		radial-gradient(60% 80% at 100% 0%, rgba(61, 149, 239, 0.22), rgba(61, 149, 239, 0) 70%),
+		radial-gradient(50% 70% at 85% 100%, rgba(120, 226, 240, 0.2), rgba(120, 226, 240, 0) 70%),
+		linear-gradient(90deg, rgba(244, 248, 255, 0.9) 0%, rgba(244, 248, 255, 0.55) 40%, rgba(244, 248, 255, 0) 70%);
 }
 .about-text { position: relative; max-width: 36rem; }
 .about-text h2 { max-width: 15ch; font-size: clamp(1.9rem, 1.3rem + 1.9vw, 2.8rem); letter-spacing: -0.035em; }
 .about-text .lead { margin: 0; color: var(--ink); }
 @media (max-width: 760px) {
-	.about-band { display: block; min-height: 0; padding: 2rem 1.5rem 18rem; background-position: center bottom; background-size: auto 55%; }
-	.about-band::before {
-		background:
-			linear-gradient(180deg, #f5f8ff 0%, #f5f8ff 64%, rgba(245, 248, 255, 0.55) 76%, rgba(232, 241, 255, 0) 92%),
-			linear-gradient(20deg, rgba(42, 120, 222, 0.3) 0%, rgba(42, 120, 222, 0) 45%);
+	.about-band { display: block; min-height: 0; padding: 2rem 1.5rem 16rem; background: linear-gradient(180deg, #f4f8ff 0%, #ecf3ff 55%, #d6e6fd 100%); }
+	.about-band::after {
+		top: 60%; left: 0;
+		-webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.6) 35%, #000 75%);
+		mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.6) 35%, #000 75%);
 	}
+	.about-band::before { background: radial-gradient(80% 50% at 50% 100%, rgba(61, 149, 239, 0.22), rgba(61, 149, 239, 0) 70%); }
 }
