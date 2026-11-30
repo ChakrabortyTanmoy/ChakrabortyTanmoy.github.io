@@ -217,8 +217,6 @@ main :focus-visible { outline-color: var(--azure); }
 .about { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(2.5rem, 7vw, 7rem); align-items: center; }
 .about h2 { max-width: 15ch; font-size: clamp(1.9rem, 1.3rem + 1.9vw, 2.8rem); letter-spacing: -0.035em; }
 .about .lead { max-width: 34em; color: var(--ink); }
-.lab-photo { margin: 0; width: 100%; max-width: 21rem; justify-self: end; }
-.lab-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--r-lg); box-shadow: 0 40px 70px -40px rgba(11, 42, 107, 0.6); }
 
 .duo { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1rem, 2.5vw, 1.75rem); }
 .panel { padding: clamp(1.75rem, 3.2vw, 2.75rem); border-radius: var(--r-lg); background: var(--white); box-shadow: 0 1px 0 rgba(12, 31, 71, 0.04), 0 18px 40px -30px rgba(12, 31, 71, 0.35); }
@@ -343,7 +341,7 @@ main :focus-visible { outline-color: var(--azure); }
 /* ---------- Responsive ---------- */
 
 @media (max-width: 1000px) {
-	.lab-photo { justify-self: start; max-width: 18rem; }
+	.lab-photo { justify-self: center; max-width: 19rem; margin-top: 1rem; }
 		.footer-grid { grid-template-columns: 1fr 1fr; }
 	.hero { justify-content: flex-end; }
 	.hero-note { position: relative; right: auto; bottom: auto; padding: 0 var(--gutter); margin-top: -1rem; margin-bottom: calc(var(--lens) + 1.5rem); }
@@ -560,3 +558,55 @@ main :focus-visible { outline-color: var(--azure); }
 	.person-photo { aspect-ratio: 1 / 1; }
 	.opening-icon { width: 3.5rem; height: 3.5rem; border-radius: 16px; }
 }
+
+/* ---------- Cover: aurora light behind the photon rings ---------- */
+
+.hero { background: linear-gradient(155deg, #0a2463 0%, #1243a8 48%, #2a78de 100%); }
+.hero::before {
+	content: ""; position: absolute; inset: -20%; z-index: -1; pointer-events: none;
+	background:
+		radial-gradient(38% 32% at 74% 40%, rgba(118, 214, 255, 0.55), rgba(118, 214, 255, 0) 70%),
+		radial-gradient(30% 26% at 86% 64%, rgba(244, 236, 110, 0.28), rgba(244, 236, 110, 0) 70%),
+		radial-gradient(42% 36% at 18% 82%, rgba(30, 190, 200, 0.32), rgba(30, 190, 200, 0) 70%),
+		radial-gradient(40% 40% at 30% 18%, rgba(110, 120, 255, 0.35), rgba(110, 120, 255, 0) 70%),
+		radial-gradient(50% 45% at 95% 5%, rgba(61, 149, 239, 0.8), rgba(61, 149, 239, 0) 70%);
+	animation: aurora 26s ease-in-out infinite alternate;
+}
+@keyframes aurora {
+	0% { transform: translate3d(0, 0, 0) scale(1); }
+	50% { transform: translate3d(-3%, 2%, 0) scale(1.06); }
+	100% { transform: translate3d(2%, -2%, 0) scale(1.02); }
+}
+@media (prefers-reduced-motion: reduce) { .hero::before { animation: none; } }
+
+/* ---------- About: the lab photo ---------- */
+
+.lab-photo { position: relative; isolation: isolate; margin: 0; width: 100%; max-width: 22rem; justify-self: end; }
+.lab-photo img {
+	position: relative; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 40% 50%;
+	border-radius: 999px 999px 34px 34px; border: 8px solid #fff;
+	box-shadow: 0 50px 80px -40px rgba(11, 42, 107, 0.7);
+}
+.lab-ring { position: absolute; z-index: -1; border-radius: 50%; pointer-events: none; }
+.lab-ring.is-a {
+	width: 82%; aspect-ratio: 1; left: -24%; top: 6%;
+	border: 2px solid rgba(118, 214, 255, 0.95);
+	box-shadow: 0 0 22px rgba(118, 214, 255, 0.55), inset 0 0 22px rgba(118, 214, 255, 0.35);
+	background: radial-gradient(circle, rgba(118, 214, 255, 0.16), rgba(118, 214, 255, 0) 70%);
+}
+.lab-ring.is-b {
+	width: 82%; aspect-ratio: 1; right: -22%; bottom: -6%;
+	border: 2px solid rgba(232, 220, 70, 0.95);
+	box-shadow: 0 0 22px rgba(241, 234, 95, 0.6), inset 0 0 22px rgba(241, 234, 95, 0.35);
+	background: radial-gradient(circle, rgba(241, 234, 95, 0.18), rgba(241, 234, 95, 0) 70%);
+}
+.lab-spark {
+	position: absolute; left: -10px; bottom: 16%; width: 60px; height: 60px; border-radius: 50%;
+	background: var(--blue-field); border: 5px solid #fff; box-shadow: 0 14px 26px -12px rgba(11, 42, 107, 0.7);
+}
+.lab-spark::after { content: ""; position: absolute; inset: 0; background: var(--spark-dark) center / 26px no-repeat; }
+@media (max-width: 760px) {
+	.lab-ring.is-a { left: -12%; }
+	.lab-ring.is-b { right: -12%; }
+}
+main { overflow-x: clip; }
