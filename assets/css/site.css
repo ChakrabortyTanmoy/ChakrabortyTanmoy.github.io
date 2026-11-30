@@ -585,20 +585,23 @@ main { overflow-x: clip; }
 /* ---------- Publications: strip of publishers ---------- */
 
 .pubr-wrap { position: relative; isolation: isolate; margin-top: clamp(2.5rem, 5vw, 3.5rem); }
-/* soft colour that spills out around the strip */
-.pubr-wrap::before {
-	content: ""; position: absolute; z-index: -1; left: 2%; right: 2%; top: -14%; bottom: -14%; pointer-events: none;
+.pubr-strip { position: relative; isolation: isolate; width: 100%; aspect-ratio: 5 / 1; min-height: 12rem; }
+/* the colour field: reaches past the logos and dissolves into the page on every side */
+.pubr-bg {
+	position: absolute; z-index: -1; inset: -16% -5%; overflow: hidden; pointer-events: none;
 	background:
-		radial-gradient(30% 60% at 10% 30%, rgba(61, 149, 239, 0.45), rgba(61, 149, 239, 0) 70%),
-		radial-gradient(28% 60% at 90% 70%, rgba(241, 234, 95, 0.45), rgba(241, 234, 95, 0) 70%),
-		radial-gradient(30% 55% at 55% 100%, rgba(120, 226, 240, 0.35), rgba(120, 226, 240, 0) 70%),
-		radial-gradient(26% 55% at 45% 0%, rgba(194, 174, 255, 0.35), rgba(194, 174, 255, 0) 70%);
-	filter: blur(28px);
-}
-.pubr-strip {
-	position: relative; isolation: isolate; overflow: hidden; width: 100%; aspect-ratio: 5 / 1; min-height: 12rem;
-	border-radius: 32px; background: linear-gradient(180deg, #f2f7ff 0%, #f9fbff 50%, #eef4ff 100%);
-	box-shadow: 0 30px 60px -45px rgba(11, 42, 107, 0.45);
+		radial-gradient(46% 62% at 50% 50%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0) 75%),
+		radial-gradient(30% 70% at 6% 45%, rgba(61, 149, 239, 0.55), rgba(61, 149, 239, 0) 72%),
+		radial-gradient(28% 70% at 96% 55%, rgba(241, 234, 95, 0.6), rgba(241, 234, 95, 0) 72%),
+		radial-gradient(26% 60% at 34% 8%, rgba(194, 174, 255, 0.45), rgba(194, 174, 255, 0) 72%),
+		radial-gradient(28% 60% at 62% 96%, rgba(120, 226, 240, 0.45), rgba(120, 226, 240, 0) 72%),
+		radial-gradient(22% 55% at 80% 10%, rgba(156, 201, 255, 0.5), rgba(156, 201, 255, 0) 72%),
+		radial-gradient(22% 55% at 22% 95%, rgba(241, 234, 95, 0.3), rgba(241, 234, 95, 0) 72%),
+		linear-gradient(100deg, #e3eeff 0%, #f4f8ff 40%, #f6f8f2 70%, #fbf8dc 100%);
+	-webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%), linear-gradient(180deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
+	-webkit-mask-composite: source-in;
+	mask-image: linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%), linear-gradient(180deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
+	mask-composite: intersect;
 }
 .pubr-art { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; }
 .pw { transform-box: fill-box; transform-origin: center; animation: pw-drift 18s ease-in-out infinite alternate; }
@@ -636,7 +639,8 @@ main { overflow-x: clip; }
 @keyframes logo-float { from { margin-top: -3px; } to { margin-top: 3px; } }
 
 @media (max-width: 760px) {
-	.pubr-strip { aspect-ratio: auto; min-height: 0; padding: 2.5rem 1.25rem; border-radius: 26px; }
+	.pubr-strip { aspect-ratio: auto; min-height: 0; padding: 3rem 1.25rem; }
+	.pubr-bg { inset: 0 -4%; }
 	.pubr-logos { position: static; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem 1.25rem; align-items: center; justify-items: center; }
 	.pubr-logo { position: relative; left: auto; top: auto; transform: none; width: calc(var(--w) * 4.8); max-width: 100%; }
 }
