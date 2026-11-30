@@ -429,8 +429,9 @@ main :focus-visible { outline-color: var(--azure); }
 
 .refs-title { margin: 2.4rem 0 0.9rem; font-size: 1.25rem; }
 .ref-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.7rem; }
-.ref-list li { line-height: 1.4; }
-.ref-title { display: block; font-family: var(--sans); font-size: 0.94rem; font-weight: 600; line-height: 1.4; color: var(--ink); text-decoration: none; }
+.ref-list li { position: relative; padding-left: 1.3rem; line-height: 1.4; }
+.ref-list li::before { content: ""; position: absolute; left: 0.1rem; top: 0.62em; width: 7px; height: 7px; border-radius: 50%; background: linear-gradient(135deg, var(--azure), var(--sky)); }
+.ref-title { display: block; font-family: var(--sans); font-size: 0.94rem; font-weight: 400; line-height: 1.4; color: var(--ink); text-decoration: none; }
 .ref-title:hover { color: var(--cobalt); text-decoration: underline; }
 .ref-title svg { display: inline-block; width: 0.72em; height: 0.72em; margin-left: 0.3em; color: var(--azure); }
 .article .ref-authors { margin: 0.1rem 0 0; color: var(--muted); font-size: 0.95rem; line-height: 1.4; }
