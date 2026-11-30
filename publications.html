@@ -4,19 +4,20 @@
 	<meta charset="utf-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1" />
 	<title>Publications - NeQsus Lab</title>
-	<meta name="description" content="Journal publications of Tanmoy Chakraborty and the Quantum Network and Sensing Lab." />
-	<meta name="theme-color" content="#10142e" />
-	<link rel="icon" type="image/png" href="images/favicon.png" />
-	<link rel="preload" href="assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-	<link rel="stylesheet" href="assets/css/site.css?v=1" />
+	<meta name="description" content="Research publications of Tanmoy Chakraborty and the Quantum Network and Sensing Lab." />
+	<meta name="theme-color" content="#1546b0" />
+	<link rel="icon" type="image/png" sizes="64x64" href="images/favicon-64.png" />
+	<link rel="apple-touch-icon" href="images/favicon.png" />
+	<link rel="preload" href="assets/fonts/sora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+	<link rel="stylesheet" href="assets/css/site.css?v=11" />
 </head>
 <body>
 	<a class="skip-link" href="#main">Skip to content</a>
 
 	<header class="site-header" data-header>
 		<div class="wrap nav-bar">
-			<a class="brand" href="index.html" aria-label="Quantum Network and Sensing, home">
-				<img src="images/logo-mark.png" alt="" width="46" height="30" />
+			<a class="brand" href="index.html" aria-label="Quantum Network and Sensing Lab, home">
+				<img src="images/logo-mark.png" alt="" width="45" height="40" />
 				<span>Quantum Network and Sensing</span>
 			</a>
 			<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
@@ -24,251 +25,181 @@
 			</button>
 			<nav id="site-nav" class="site-nav" aria-label="Main">
 				<ul>
-				<li><a href="index.html">About</a></li>
-				<li><a href="research.html">Research</a></li>
-				<li><a href="publications.html" aria-current="page">Publications</a></li>
-				<li><a href="team.html">Team</a></li>
-				<li><a href="news.html">Updates</a></li>
-				<li><a href="opportunities.html">Opportunities</a></li>
+					<li><a href="index.html">About</a></li>
+					<li><a href="research.html">Research</a></li>
+					<li><a href="publications.html" aria-current="page">Publications</a></li>
+					<li><a href="team.html">Team</a></li>
+					<li><a href="news.html">Updates</a></li>
+					<li><a href="opportunities.html">Opportunities</a></li>
 				</ul>
 			</nav>
 		</div>
 	</header>
 
 	<main id="main">
-		<section class="page-head">
-			<canvas class="fringes" data-fringes="still" data-brightness="0.85" aria-hidden="true"></canvas>
+		<section class="blue-field page-head">
+			<canvas class="pair-canvas" data-pair="still" aria-hidden="true"></canvas>
 			<div class="wrap page-head-inner">
-				<h1>List of journal publications</h1>
-				<p class="page-head-note" data-pub-count></p>
+				<h1>Research Publications</h1>
 			</div>
 		</section>
 
 		<section class="section">
 			<div class="wrap">
-				<ol class="pubs">
-				<li class="pub">
-					<div class="pub-year">2025</div>
-					<div>
-						<a class="pub-title" href="https://www.google.com/search?btnI=1&amp;q=%22Hybrid+Quantum+Repeaters+with+Ensemble-based+Quantum+Memories+and+Single-spin+Photon+Transducers%22" target="_blank" rel="noopener">Hybrid Quantum Repeaters with Ensemble-based Quantum Memories and Single-spin Photon Transducers</a>
+				<div class="pub-tools">
+					<label class="search">
+						<span class="visually-hidden">Search publications</span>
+						<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m13 13 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+						<input type="search" placeholder="Search title, author or journal" data-pub-search />
+					</label>
+				</div>
+				<p class="pub-status" data-pub-status aria-live="polite"></p>
+				<ol class="pub-grid" data-pubs>
+					<li class="pub-card" >
+						<a class="pub-title" href="https://doi.org/10.1038/s41534-025-01119-5" target="_blank" rel="noopener">Hybrid Quantum Repeaters with Ensemble-based Quantum Memories and Single-spin Photon <span class="nowrap">Transducers<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
 						<p class="pub-authors">F. Gu, S. G Menon, D. Maier, A. Das, <strong>T. Chakraborty</strong>, W. Tittel, H. Bernien, J. Borregaard</p>
-						<p class="pub-journal">npj Quantum Inf. 11(1), 182 (2025) [Nature Portfolio, UK].</p>
-					</div>
-				</li>
-				<li class="pub">
-					<div class="pub-year is-repeat">2025</div>
-					<div>
-						<a class="pub-title" href="https://www.google.com/search?btnI=1&amp;q=%22Nonlinear+interferometry-based+metrology+of+magneto-optical+properties+at+infrared+wavelengths%22" target="_blank" rel="noopener">Nonlinear interferometry-based metrology of magneto-optical properties at infrared wavelengths</a>
+						<p class="pub-journal">npj Quantum Inf. 11(1), 182 (2025) [Nature Portfolio, UK]</p>
+					</li>
+					<li class="pub-card" >
+						<div class="pub-meta"><span class="tag tag-cover"><i></i>Selected as journal cover</span></div>
+						<a class="pub-title" href="https://doi.org/10.1364/OPTICAQ.536867" target="_blank" rel="noopener">Nonlinear interferometry-based metrology of magneto-optical properties at infrared <span class="nowrap">wavelengths<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
 						<p class="pub-authors"><strong>T. Chakraborty</strong>, T. Produit, H. N S Krishnamoorthy, C. Soci and A. V. Paterova</p>
-						<p class="pub-journal">Optica Quantum 3 (2), 119-128 (2025) [Optica Publishing Group].</p>
-						<span class="pub-badge">Selected as journal cover</span>
-					</div>
-				</li>
-				<li class="pub">
-					<div class="pub-year is-repeat">2025</div>
-					<div>
-						<a class="pub-title" href="https://www.google.com/search?btnI=1&amp;q=%22Towards+a+spectrally+multiplexed+quantum+repeater%22" target="_blank" rel="noopener">Towards a spectrally multiplexed quantum repeater</a>
+						<p class="pub-journal">Optica Quantum 3 (2), 119-128 (2025) [Optica Publishing Group]</p>
+					</li>
+					<li class="pub-card" >
+						<a class="pub-title" href="https://doi.org/10.1038/s41534-024-00946-2" target="_blank" rel="noopener">Towards a spectrally multiplexed quantum <span class="nowrap">repeater<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
 						<p class="pub-authors"><strong>T. Chakraborty</strong>, A. Das, H. van Brug, O. Pietx-Casas, P.-C. Wang, G. C. do Amaral, A. L. Tchebotareva, and W. Tittel</p>
-						<p class="pub-journal">npj Quantum Inf. 11 (1), 3 (2025) [Nature Portfolio, UK].</p>
-					</div>
-				</li>
-				<li class="pub">
-					<div class="pub-year">2024</div>
-					<div>
-						<a class="pub-title" href="https://www.google.com/search?btnI=1&amp;q=%22Mid-infrared+sensing+using+a+Hollow-Core+Fiber+in+a+Nonlinear+Interferometer%22" target="_blank" rel="noopener">Mid-infrared sensing using a Hollow-Core Fiber in a Nonlinear Interferometer</a>
+						<p class="pub-journal">npj Quantum Inf. 11 (1), 3 (2025) [Nature Portfolio, UK]</p>
+					</li>
+					<li class="pub-card" >
+						<a class="pub-title" href="https://doi.org/10.1002/qute.202400397" target="_blank" rel="noopener">Mid-infrared sensing using a Hollow-Core Fiber in a Nonlinear <span class="nowrap">Interferometer<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
 						<p class="pub-authors">T. Produit, <strong>T. Chakraborty</strong>, A. Deng, L. Krivitsky, W. Chang, A. V. Paterova</p>
-						<p class="pub-journal">Adv Quantum Technol. 2400397 (2024) [Wiley publisher].</p>
-					</div>
-				</li>
-				<li class="pub">
-					<div class="pub-year is-repeat">2024</div>
-					<div>
-						<a class="pub-title" href="https://www.google.com/search?btnI=1&amp;q=%22Qubit+teleportation+between+a+memory-compatible+photonic+time-bin+qubit+and+a+solid-state+quantum+network+node%22" target="_blank" rel="noopener">Qubit teleportation between a memory-compatible photonic time-bin qubit and a solid-state quantum network node</a>
-						<p class="pub-authors">M. Luliano, M.-C. Slater, A. J. Stolk, M. J. Weaver, <strong>T. Chakraborty</strong>, E. Loukiantchenko, G. C. do Amaral, N. Alfasi, M. O. Sholkina, W. Tittel, R. Hanson</p>
-						<p class="pub-journal">npj Quantum Inf. 10 (1), 107 (2024) [Nature Publishing, UK].</p>
-					</div>
-				</li>
-				<li class="pub">
-					<div class="pub-year is-repeat">2024</div>
-					<div>
-						<a class="pub-title" href="https://www.google.com/search?btnI=1&amp;q=%22Photoluminescence+of+Germanium-Vacancy+Centers+in+Nanocrystalline+Diamond+Films%22" target="_blank" rel="noopener">Photoluminescence of Germanium-Vacancy Centers in Nanocrystalline Diamond Films: Implications for Quantum Sensing Applications</a>
+						<p class="pub-journal">Adv Quantum Technol. 2400397 (2024) [Wiley publisher]</p>
+					</li>
+					<li class="pub-card" >
+						<a class="pub-title" href="https://doi.org/10.1038/s41534-024-00910-0" target="_blank" rel="noopener">Qubit teleportation between a memory-compatible photonic time-bin qubit and a solid-state quantum network <span class="nowrap">node<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+						<p class="pub-authors">M. Iuliano, M.-C. Slater, A. J. Stolk, M. J. Weaver, <strong>T. Chakraborty</strong>, E. Loukiantchenko, G. C. do Amaral, N. Alfasi, M. O. Sholkina, W. Tittel, R. Hanson</p>
+						<p class="pub-journal">npj Quantum Inf. 10 (1), 107 (2024) [Nature Publishing, UK]</p>
+					</li>
+					<li class="pub-card" >
+						<div class="pub-meta"><span class="tag tag-cover"><i></i>Selected as journal cover</span></div>
+						<a class="pub-title" href="https://doi.org/10.1021/acsanm.3c05491" target="_blank" rel="noopener">Photoluminescence of Germanium-Vacancy Centers in Nanocrystalline Diamond Films: Implications for Quantum Sensing <span class="nowrap">Applications<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
 						<p class="pub-authors">R. M. Joy, P. Pobedinskas, E. Bourgeois, <strong>T. Chakraborty</strong>, J. Görlitz, D. Herrmann, C. Noël, J. Heupel, D. Jannis, N. Gauquelin, J. D’Haen, J. Verbeeck, C. Popov, L. Houssiau, C. Becher, M. Nesládek, and K. Haenen</p>
-						<p class="pub-journal">ACS Appl. Nano Mater. 7 (4), 3873-3884 (2024) [American Chemical Society].</p>
-						<span class="pub-badge">Selected as journal cover</span>
-					</div>
-				</li>
-				<li class="pub">
-					<div class="pub-year">2023</div>
-					<div>
-						<a class="pub-title" href="https://www.google.com/search?btnI=1&amp;q=%22Germanium+vacancy+centre+formation+in+CVD+nanocrystalline+diamond+using+a+solid+dopant+source%22" target="_blank" rel="noopener">Germanium vacancy centre formation in CVD nanocrystalline diamond using a solid dopant source</a>
+						<p class="pub-journal">ACS Appl. Nano Mater. 7 (4), 3873-3884 (2024) [American Chemical Society]</p>
+					</li>
+					<li class="pub-card" >
+						<a class="pub-title" href="https://doi.org/10.1016/j.sctalk.2023.100157" target="_blank" rel="noopener">Germanium vacancy centre formation in CVD nanocrystalline diamond using a solid dopant <span class="nowrap">source<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
 						<p class="pub-authors">R. M. Joy, P. Pobedinskas, E. Bourgeois, <strong>T. Chakraborty</strong>, J. Görlitz, D. Herrmann, C. Noël, J. Heupel, D. Jannis, N. Gauquelin, J. D’Haen, J. Verbeeck, C. Popov, L. Houssiau, C. Becher, M. Nesládek, and K. Haenen</p>
-						<p class="pub-journal">Science Talks, 5, 100157 (2023) [Elsevier].</p>
-					</div>
-				</li>
-				<li class="pub">
-					<div class="pub-year is-repeat">2023</div>
-					<div>
-						<a class="pub-title" href="https://www.google.com/search?btnI=1&amp;q=%22Spectrally+multiplexed+Hong-Ou-Mandel+interference+with+weak+coherent+states%22" target="_blank" rel="noopener">Spectrally multiplexed Hong–Ou–Mandel interference with weak coherent states</a>
+						<p class="pub-journal">Science Talks, 5, 100157 (2023) [Elsevier]</p>
+					</li>
+					<li class="pub-card" >
+						<a class="pub-title" href="https://opg.optica.org/ao/abstract.cfm?uri=ao-62-13-3284" target="_blank" rel="noopener">Spectrally multiplexed Hong–Ou–Mandel interference with weak coherent <span class="nowrap">states<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
 						<p class="pub-authors">O. P.-Casas, G. C. Do Amaral, <strong>T. Chakraborty</strong>, R. Berrevoets, T. Middelburg, J. A. Slater, W. Tittel</p>
-						<p class="pub-journal">Appl. Opt. 62, 3284 (2023) [Optica Publishing Group].</p>
-					</div>
-				</li>
-				<li class="pub">
-					<div class="pub-year">2022</div>
-					<div>
-						<a class="pub-title" href="https://doi.org/10.1103/PhysRevApplied.17.024046" target="_blank" rel="noopener">Magnetic field-assisted spectral decomposition and imaging of charge states of NV centers in diamond</a>
+						<p class="pub-journal">Appl. Opt. 62, 3284 (2023) [Optica Publishing Group]</p>
+					</li>
+					<li class="pub-card" >
+						<a class="pub-title" href="https://doi.org/10.1103/PhysRevApplied.17.024046" target="_blank" rel="noopener">Magnetic field-assisted spectral decomposition and imaging of charge states of NV centers in <span class="nowrap">diamond<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
 						<p class="pub-authors"><strong>T Chakraborty</strong>, R. Bhattacharya, V. S. Anjusha, M. Nesladek, D. Suter, T. S. Mahesh</p>
-						<p class="pub-journal">Phys. Rev. Appl. 17, 024046 (2022) [American Physical Society].</p>
-					</div>
-				</li>
-				<li class="pub">
-					<div class="pub-year is-repeat">2022</div>
-					<div>
-						<a class="pub-title" href="https://doi.org/10.1103/PhysRevA.105.022622" target="_blank" rel="noopener">Optimization of a quantum control sequence for initializing an NV spin register</a>
+						<p class="pub-journal">Phys. Rev. Appl. 17, 024046 (2022) [American Physical Society]</p>
+					</li>
+					<li class="pub-card" >
+						<a class="pub-title" href="https://doi.org/10.1103/PhysRevA.105.022622" target="_blank" rel="noopener">Optimization of a quantum control sequence for initializing an NV spin <span class="nowrap">register<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
 						<p class="pub-authors"><strong>T. Chakraborty</strong>, J. Zhang, D. Suter</p>
-						<p class="pub-journal">Phys. Rev. A 105, 022622 (2022) [American Physical Society].</p>
-					</div>
-				</li>
-				<li class="pub">
-					<div class="pub-year">2021</div>
-					<div>
-						<a class="pub-title" href="https://www.google.com/search?btnI=1&amp;q=%22Enhancement+of+concentration+of+XeV+and+GeV+centers+in+nanocrystalline+diamond+through+He%2B+irradiation%22" target="_blank" rel="noopener">Enhancement of concentration of XeV and GeV centers in nanocrystalline diamond through He+ irradiation</a>
+						<p class="pub-journal">Phys. Rev. A 105, 022622 (2022) [American Physical Society]</p>
+					</li>
+					<li class="pub-card" >
+						<a class="pub-title" href="https://doi.org/10.1016/j.diamond.2021.108587" target="_blank" rel="noopener">Enhancement of concentration of XeV and GeV centers in microcrystalline diamond films through He+ <span class="nowrap">irradiation<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
 						<p class="pub-authors"><strong>T. Chakraborty</strong>, K. J. Sankaran, K. Srinivasu, R. Nongjai, K. Asokan, C. H. Chen, H. Niu, K. Haenen</p>
-						<p class="pub-journal">Diam. Relat. Mater. 10, 108587 (2021) [Elsevier].</p>
-					</div>
-				</li>
-				<li class="pub">
-					<div class="pub-year">2019</div>
-					<div>
-						<a class="pub-title" href="https://www.google.com/search?btnI=1&amp;q=%22Magnetocaloric+effect+as+a+signature+of+quantum+level-crossing+for+a+spin-gapped+system%22" target="_blank" rel="noopener">Magnetocaloric effect as a signature of quantum level-crossing for a spin-gapped system</a>
+						<p class="pub-journal">Diam. Relat. Mater. 120, 108587 (2021) [Elsevier]</p>
+					</li>
+					<li class="pub-card" >
+						<a class="pub-title" href="https://doi.org/10.1088/1361-648X/ab3962" target="_blank" rel="noopener">Magnetocaloric effect as a signature of quantum level-crossing for a spin-gapped <span class="nowrap">system<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
 						<p class="pub-authors"><strong>T. Chakraborty</strong> and C. Mitra</p>
-						<p class="pub-journal">J. Phys: Cond. Matter. 47, 475802 (2019) ‎[IOP Publishing‎ (UK)].</p>
-					</div>
-				</li>
-				<li class="pub">
-					<div class="pub-year is-repeat">2019</div>
-					<div>
-						<a class="pub-title" href="https://doi.org/10.1103/PhysRevMaterials.3.065205" target="_blank" rel="noopener">CVD-growth of ultrapure diamond, generation of NV centers by ion-implantation, and their spectroscopic characterization for quantum technological applications</a>
+						<p class="pub-journal">J. Phys: Cond. Matter. 31, 475802 (2019) [IOP Publishing (UK)]</p>
+					</li>
+					<li class="pub-card" >
+						<a class="pub-title" href="https://doi.org/10.1103/PhysRevMaterials.3.065205" target="_blank" rel="noopener">CVD-growth of ultrapure diamond, generation of NV centers by ion-implantation, and their spectroscopic characterization for quantum technological <span class="nowrap">applications<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
 						<p class="pub-authors"><strong>T. Chakraborty</strong>, F. Lehmann, J. Zhang, N. Wöhrl, R. Remfort, S. Borgsdorf, U. Köhler, V. Buck and D. Suter</p>
-						<p class="pub-journal">Phys. Rev. Materials 3, 065205 (2019) [American Physical Society].</p>
 						<p class="pub-note">Press-release by <a href="https://www.tu-dortmund.de/nachrichtendetail/ua-ruhr-physiker-betreiben-grundlagenforschung-mit-diamanten-1691/" rel="noopener" target="_blank">Technical University of Dortmund</a>, <a href="https://news.rub.de/wissenschaft/2019-07-08-physik-mit-diamanten-zu-quantencomputern-und-minisensoren" rel="noopener" target="_blank">Ruhr-universiteit, Bochum</a> and <a href="https://www.uni-due.de/2019-07-08-grundlagenforschung-diamanten" rel="noopener" target="_blank">Universität Duisburg-Essen</a>.<br/> Highlighted in the ‘Outline’ section of <a href="https://www.nature.com/articles/d41586-021-00743-3" rel="noopener" target="_blank">Nature</a>.</p>
-					</div>
-				</li>
-				<li class="pub">
-					<div class="pub-year">2017</div>
-					<div>
-						<a class="pub-title" href="https://www.google.com/search?btnI=1&amp;q=%22Polarizing+the+electronic+and+nuclear+spin+of+the+NV-center+in+diamond+in+arbitrary+magnetic+fields%22" target="_blank" rel="noopener">Polarizing the electronic and nuclear spin of the NV-center in diamond in arbitrary magnetic fields: Analysis of the optical pumping process</a>
+						<p class="pub-journal">Phys. Rev. Materials 3, 065205 (2019) [American Physical Society]</p>
+					</li>
+					<li class="pub-card" >
+						<a class="pub-title" href="https://doi.org/10.1088/1367-2630/aa7727" target="_blank" rel="noopener">Polarizing the electronic and nuclear spin of the NV-center in diamond in arbitrary magnetic fields: Analysis of the optical pumping <span class="nowrap">process<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
 						<p class="pub-authors"><strong>T. Chakraborty</strong>, J. Zhang, D. Suter</p>
-						<p class="pub-journal">New J. Phys. 19, 073030 (2017) ‎[IOP Publishing‎ (UK)].</p>
-					</div>
-				</li>
-				<li class="pub">
-					<div class="pub-year is-repeat">2017</div>
-					<div>
-						<a class="pub-title" href="https://www.google.com/search?btnI=1&amp;q=%22Investigation+of+thermodynamic+properties+of+Cu(NH3)4SO4%C2%B7H2O,+a+Heisenberg+spin+chain+compound%22" target="_blank" rel="noopener">Investigation of thermodynamic properties of Cu(NH3)4SO4·H2O, a Heisenberg spin chain compound</a>
+						<p class="pub-journal">New J. Phys. 19, 073030 (2017) [IOP Publishing (UK)]</p>
+					</li>
+					<li class="pub-card" >
+						<a class="pub-title" href="https://doi.org/10.1016/j.jmmm.2017.05.020" target="_blank" rel="noopener">Investigation of thermodynamic properties of Cu(NH3)4SO4·H2O, a Heisenberg spin chain <span class="nowrap">compound<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
 						<p class="pub-authors"><strong>T. Chakraborty</strong>, H.Singh, D. Chaudhuri, H. S. Jeevan, P. Gegenwart and C. Mitra</p>
-						<p class="pub-journal">J. Magn. Magn. Mater. 439, 101-106 (2017) [Elsevier].</p>
-					</div>
-				</li>
-				<li class="pub">
-					<div class="pub-year">2015</div>
-					<div>
-						<a class="pub-title" href="https://www.google.com/search?btnI=1&amp;q=%22Experimental+evidences+of+singlet+to+triplet+transition+in+a+spin+cluster+compound%22" target="_blank" rel="noopener">Experimental evidences of singlet to triplet transition in a spin cluster compound</a>
+						<p class="pub-journal">J. Magn. Magn. Mater. 439, 101-106 (2017) [Elsevier]</p>
+					</li>
+					<li class="pub-card" >
+						<a class="pub-title" href="https://doi.org/10.1016/j.jmmm.2015.08.053" target="_blank" rel="noopener">Experimental evidences of singlet to triplet transition in a spin cluster <span class="nowrap">compound<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
 						<p class="pub-authors"><strong>T. Chakraborty</strong>, H. Singh and C. Mitra</p>
-						<p class="pub-journal">J. Magn. Magn. Mater. 396, 247-253 (2015) [Elsevier].</p>
-					</div>
-				</li>
-				<li class="pub">
-					<div class="pub-year is-repeat">2015</div>
-					<div>
-						<a class="pub-title" href="https://www.google.com/search?btnI=1&amp;q=%22Experimental+estimation+of+discord+in+an+antiferromagnetic+Heisenberg+compound%22" target="_blank" rel="noopener">Experimental estimation of discord in an antiferromagnetic Heisenberg compound Cu(NO3)2 ∙2.5 H2O</a>
+						<p class="pub-journal">J. Magn. Magn. Mater. 396, 247-253 (2015) [Elsevier]</p>
+					</li>
+					<li class="pub-card" >
+						<a class="pub-title" href="https://doi.org/10.1007/s11128-014-0913-9" target="_blank" rel="noopener">Experimental estimation of discord in an antiferromagnetic Heisenberg compound Cu(NO3)2 ∙2.5 <span class="nowrap">H2O<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
 						<p class="pub-authors">H. Singh, <strong>T. Chakraborty</strong>, P. Panigrahi, C. Mitra</p>
-						<p class="pub-journal">Quantum Inf. Process. 14, 951-961 (2015) [Springer Nature].</p>
-					</div>
-				</li>
-				<li class="pub">
-					<div class="pub-year">2014</div>
-					<div>
-						<a class="pub-title" href="https://www.google.com/search?btnI=1&amp;q=%22Study+of+exchange+bias+in+NiCr2O4+nanoparticles%22" target="_blank" rel="noopener">Study of exchange bias in NiCr2O4 nanoparticles</a>
+						<p class="pub-journal">Quantum Inf. Process. 14, 951-961 (2015) [Springer Nature]</p>
+					</li>
+					<li class="pub-card" >
+						<a class="pub-title" href="https://doi.org/10.1016/j.physb.2014.04.053" target="_blank" rel="noopener">Study of exchange bias in NiCr2O4 <span class="nowrap">nanoparticles<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
 						<p class="pub-authors">H. Singh, <strong>T. Chakraborty</strong>, K. Srikanth, R. Chandra, C. Mitra, U. Kumar</p>
-						<p class="pub-journal">Physica B: Condensed Matter 448, 77-79 (2014) [Elsevier].</p>
-					</div>
-				</li>
-				<li class="pub">
-					<div class="pub-year is-repeat">2014</div>
-					<div>
-						<a class="pub-title" href="https://www.google.com/search?btnI=1&amp;q=%22Study+of+Exchange+Bias+in+All+Ferromagnetic+Fe/Co+Soft/Hard+Bilayer%22" target="_blank" rel="noopener">Study of Exchange Bias in All Ferromagnetic Fe/Co Soft/Hard Bilayer</a>
+						<p class="pub-journal">Physica B: Condensed Matter 448, 77-79 (2014) [Elsevier]</p>
+					</li>
+					<li class="pub-card" >
+						<a class="pub-title" href="https://doi.org/10.1109/TMAG.2014.2313590" target="_blank" rel="noopener">Study of Exchange Bias in All Ferromagnetic Fe/Co Soft/Hard <span class="nowrap">Bilayer<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
 						<p class="pub-authors">H. Singh, R.Gupta, <strong>T. Chakraborty</strong>, A. Gupta, C. Mitra</p>
-						<p class="pub-journal">IEEE Trans. Magn. 50(9), 4800204 (2014) [IEEE Xplore].</p>
-					</div>
-				</li>
-				<li class="pub">
-					<div class="pub-year is-repeat">2014</div>
-					<div>
-						<a class="pub-title" href="https://www.google.com/search?btnI=1&amp;q=%22A+study+of+crossover+from+3D+ferrimagnetic+bulk+NiCr2O4+compound%22" target="_blank" rel="noopener">A study of crossover from 3D ferrimagnetic bulk NiCr2O4 compound into 2D spin-glass-like nanophase</a>
+						<p class="pub-journal">IEEE Trans. Magn. 50(9), 4800204 (2014) [IEEE Xplore]</p>
+					</li>
+					<li class="pub-card" >
+						<a class="pub-title" href="https://doi.org/10.1007/s11051-014-2354-x" target="_blank" rel="noopener">A study of crossover from 3D ferrimagnetic bulk NiCr2O4 compound into 2D spin-glass-like <span class="nowrap">nanophase<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
 						<p class="pub-authors">H. Singh, T. Ono, <strong>T. Chakraborty</strong>, A. Venimadhav, R. C. Chandra, C. Mitra and U. Kumar</p>
-						<p class="pub-journal">J. Nanopart. Res. 16, 2354 (2014) [Springer Nature].</p>
-					</div>
-				</li>
-				<li class="pub">
-					<div class="pub-year">2013</div>
-					<div>
-						<a class="pub-title" href="https://doi.org/10.1088/1367-2630/15/11/113001" target="_blank" rel="noopener">Experimental quantification of entanglement through heat capacity</a>
+						<p class="pub-journal">J. Nanopart. Res. 16, 2354 (2014) [Springer Nature]</p>
+					</li>
+					<li class="pub-card" >
+						<a class="pub-title" href="https://doi.org/10.1088/1367-2630/15/11/113001" target="_blank" rel="noopener">Experimental quantification of entanglement through heat <span class="nowrap">capacity<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
 						<p class="pub-authors">H. Singh, <strong>T. Chakraborty</strong>, D. Das, J. Hirale, Y. Tokiwa, P. Gegenwart, and C. Mitra</p>
-						<p class="pub-journal">New J. Phys. 15, 113001 (2013) ‎[IOP Publishing‎ (UK)].</p>
 						<p class="pub-note">Highlighted in the 'News &amp; Views' section of <a href="https://www.nature.com/articles/nphys3249" rel="noopener" target="_blank">Nature Physics</a>.</p>
-					</div>
-				</li>
-				<li class="pub">
-					<div class="pub-year">2014</div>
-					<div>
-						<a class="pub-title" href="https://www.google.com/search?btnI=1&amp;q=%22Signature+of+quantum+entanglement+in+NH4CuPO4%22" target="_blank" rel="noopener">Signature of quantum entanglement in NH4CuPO4•H2O</a>
+						<p class="pub-journal">New J. Phys. 15, 113001 (2013) [IOP Publishing (UK)]</p>
+					</li>
+					<li class="pub-card" >
+						<a class="pub-title" href="https://doi.org/10.1063/1.4861732" target="_blank" rel="noopener">Signature of quantum entanglement in <span class="nowrap">NH4CuPO4•H2O<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
 						<p class="pub-authors"><strong>T. Chakraborty</strong>, H. Singh, C. Mitra</p>
-						<p class="pub-journal">J. Appl. Phys. 115, 034909 (2014) [American Institute of Physics].</p>
-					</div>
-				</li>
-				<li class="pub">
-					<div class="pub-year">2013</div>
-					<div>
-						<a class="pub-title" href="https://www.google.com/search?btnI=1&amp;q=%22Experimental+detection+of+thermal+entanglement+in+a+molecular+chain%22" target="_blank" rel="noopener">Experimental detection of thermal entanglement in a molecular chain</a>
+						<p class="pub-journal">J. Appl. Phys. 115, 034909 (2014) [American Institute of Physics]</p>
+					</li>
+					<li class="pub-card" >
+						<a class="pub-title" href="https://doi.org/10.1063/1.4824458" target="_blank" rel="noopener">Experimental detection of thermal entanglement in a molecular <span class="nowrap">chain<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
 						<p class="pub-authors"><strong>T. Chakraborty</strong>, T. K. Sen, H. Singh, D. Das, S. K. Mandal, C. Mitra</p>
-						<p class="pub-journal">J. Appl. Phys. 114, 144904 (2013) [American Institute of Physics].</p>
-					</div>
-				</li>
-				<li class="pub">
-					<div class="pub-year is-repeat">2013</div>
-					<div>
-						<a class="pub-title" href="https://doi.org/10.1088/0953-8984/25/42/425601" target="_blank" rel="noopener">Probing quantum discord in a Heisenberg dimer compound</a>
+						<p class="pub-journal">J. Appl. Phys. 114, 144904 (2013) [American Institute of Physics]</p>
+					</li>
+					<li class="pub-card" >
+						<a class="pub-title" href="https://doi.org/10.1088/0953-8984/25/42/425601" target="_blank" rel="noopener">Probing quantum discord in a Heisenberg dimer <span class="nowrap">compound<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
 						<p class="pub-authors"><strong>T. Chakraborty</strong>, H. Singh, S. Singh, R. K. Gopal, C. Mitra</p>
-						<p class="pub-journal">J. Phys: Cond. Matter. 25, 425601 (2013) ‎[IOP Publishing‎ (UK)].</p>
-					</div>
-				</li>
-				<li class="pub">
-					<div class="pub-year is-repeat">2013</div>
-					<div>
-						<a class="pub-title" href="https://doi.org/10.1088/1367-2630/15/1/013047" target="_blank" rel="noopener">Experimental detection of quantum information sharing and its quantification in quantum spin systems</a>
+						<p class="pub-journal">J. Phys: Cond. Matter. 25, 425601 (2013) [IOP Publishing (UK)]</p>
+					</li>
+					<li class="pub-card" >
+						<a class="pub-title" href="https://doi.org/10.1088/1367-2630/15/1/013047" target="_blank" rel="noopener">Experimental detection of quantum information sharing and its quantification in quantum spin <span class="nowrap">systems<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
 						<p class="pub-authors">D. Das, H. Singh, <strong>T. Chakraborty</strong>, C. Mitra</p>
-						<p class="pub-journal">New J. Phys. 15, 013047 (2013) ‎[IOP Publishing‎ (UK)].</p>
 						<p class="pub-note">Highlighted in the 'News &amp; Views' section of <a href="https://www.nature.com/articles/nphys3249" rel="noopener" target="_blank">Nature Physics</a>.</p>
-					</div>
-				</li>
-				<li class="pub">
-					<div class="pub-year">2012</div>
-					<div>
-						<a class="pub-title" href="https://www.google.com/search?btnI=1&amp;q=%22Quantification+of+entanglement+from+magnetic+susceptibility+for+a+Heisenberg+spin%22" target="_blank" rel="noopener">Quantification of entanglement from magnetic susceptibility for a Heisenberg spin ½ system</a>
+						<p class="pub-journal">New J. Phys. 15, 013047 (2013) [IOP Publishing (UK)]</p>
+					</li>
+					<li class="pub-card" >
+						<a class="pub-title" href="https://doi.org/10.1016/j.physleta.2012.08.051" target="_blank" rel="noopener">Quantification of entanglement from magnetic susceptibility for a Heisenberg spin ½ <span class="nowrap">system<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
 						<p class="pub-authors"><strong>T. Chakraborty</strong>, H. Singh, D. Das, T. K. Sen, C. Mitra</p>
-						<p class="pub-journal">Phys. Lett. A 376, 2967–2971 (2012) [Elsevier].</p>
-					</div>
-				</li>
-				<li class="pub">
-					<div class="pub-year is-repeat">2012</div>
-					<div>
-						<a class="pub-title" href="https://www.google.com/search?btnI=1&amp;q=%22Comparative+study+of+magnetic+behaviour+in+three+classic+molecular+magnets%22" target="_blank" rel="noopener">Comparative study of magnetic behaviour in three classic molecular magnets</a>
+						<p class="pub-journal">Phys. Lett. A 376, 2967–2971 (2012) [Elsevier]</p>
+					</li>
+					<li class="pub-card" >
+						<a class="pub-title" href="https://doi.org/10.1016/j.ssc.2012.08.009" target="_blank" rel="noopener">Comparative study of magnetic behaviour in three classic molecular <span class="nowrap">magnets<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5H3.5v9h9V10M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
 						<p class="pub-authors"><strong>T. Chakraborty</strong>, T. K. Sen, H. Singh, D. Das, S. K. Mandal, C. Mitra</p>
-						<p class="pub-journal">Solid State Commun. 152, 1945–1950 (2012) [Elsevier].</p>
-					</div>
-				</li>
+						<p class="pub-journal">Solid State Commun. 152, 1945–1950 (2012) [Elsevier]</p>
+					</li>
 				</ol>
+				<div class="pub-empty" data-pub-empty hidden>
+					<p>No article matches this search.</p>
+					<button class="btn btn-line" type="button" data-pub-clear>Clear the search</button>
+				</div>
 			</div>
 		</section>
 	</main>
@@ -276,11 +207,11 @@
 	<footer class="site-footer">
 		<div class="wrap footer-grid">
 			<div>
-				<img class="footer-logo" src="images/logo.png" alt="NeQsus Lab" width="130" height="110" loading="lazy" />
+				<img class="footer-logo" src="images/logo-lockup.png" alt="Quantum Network and Sensing Lab" width="228" height="92" loading="lazy" />
 			</div>
 			<div>
 				<h2 class="footer-h">Address</h2>
-				<p>Light and Matter Physics Division<br />Raman Research Institute<br />C. V. Raman Avenue, Sadashivanagar<br />Bengaluru - 560 080 India</p>
+				<p>Light and Matter Physics<br />Raman Research Institute<br />C. V. Raman Avenue, Sadashivanagar<br />Bengaluru - 560 080 India</p>
 			</div>
 			<div>
 				<h2 class="footer-h">Email</h2>
@@ -299,10 +230,10 @@
 			</nav>
 		</div>
 		<div class="wrap footer-base">
-			<p>&copy; <span data-year>2026</span> Quantum Network and Sensing Lab, Raman Research Institute, Bengaluru</p>
+			<span class="spark is-dark" aria-hidden="true"></span><p>&copy; <span data-year>2026</span> Quantum Network and Sensing Lab, Raman Research Institute, Bengaluru</p>
 		</div>
 	</footer>
 
-	<script src="assets/js/site.js?v=1"></script>
+	<script src="assets/js/site.js?v=11"></script>
 </body>
 </html>

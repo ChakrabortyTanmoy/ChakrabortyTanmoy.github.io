@@ -5,18 +5,19 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1" />
 	<title>Research Theme - NeQsus Lab</title>
 	<meta name="description" content="Hybrid quantum network: research at the Quantum Network and Sensing Lab." />
-	<meta name="theme-color" content="#10142e" />
-	<link rel="icon" type="image/png" href="images/favicon.png" />
-	<link rel="preload" href="assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-	<link rel="stylesheet" href="assets/css/site.css?v=1" />
+	<meta name="theme-color" content="#1546b0" />
+	<link rel="icon" type="image/png" sizes="64x64" href="images/favicon-64.png" />
+	<link rel="apple-touch-icon" href="images/favicon.png" />
+	<link rel="preload" href="assets/fonts/sora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+	<link rel="stylesheet" href="assets/css/site.css?v=11" />
 </head>
 <body>
 	<a class="skip-link" href="#main">Skip to content</a>
 
 	<header class="site-header" data-header>
 		<div class="wrap nav-bar">
-			<a class="brand" href="index.html" aria-label="Quantum Network and Sensing, home">
-				<img src="images/logo-mark.png" alt="" width="46" height="30" />
+			<a class="brand" href="index.html" aria-label="Quantum Network and Sensing Lab, home">
+				<img src="images/logo-mark.png" alt="" width="45" height="40" />
 				<span>Quantum Network and Sensing</span>
 			</a>
 			<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
@@ -24,40 +25,54 @@
 			</button>
 			<nav id="site-nav" class="site-nav" aria-label="Main">
 				<ul>
-				<li><a href="index.html">About</a></li>
-				<li><a href="research.html" aria-current="page">Research</a></li>
-				<li><a href="publications.html">Publications</a></li>
-				<li><a href="team.html">Team</a></li>
-				<li><a href="news.html">Updates</a></li>
-				<li><a href="opportunities.html">Opportunities</a></li>
+					<li><a href="index.html">About</a></li>
+					<li><a href="research.html" aria-current="page">Research</a></li>
+					<li><a href="publications.html">Publications</a></li>
+					<li><a href="team.html">Team</a></li>
+					<li><a href="news.html">Updates</a></li>
+					<li><a href="opportunities.html">Opportunities</a></li>
 				</ul>
 			</nav>
 		</div>
 	</header>
 
 	<main id="main">
-		<section class="theme-head">
+		<section class="blue-field theme-head">
 			<div class="wrap theme-head-grid">
 				<div>
-					<a class="back-link" href="research.html">&larr; Back to Research</a>
 					<h1>Hybrid quantum network</h1>
+					<p class="page-head-lead">Hybrid quantum networks seamlessly integrate distinct physical platforms, like telecom photons for transmission and rare-earth ions for storage. This synergy leverages their unique strengths to build scalable, robust architectures for global quantum communication.</p>
 				</div>
 				<figure><img src="images/Hybrid_network.png" alt="Hybrid quantum network" width="768" height="512" /></figure>
 			</div>
 		</section>
 
 		<section class="section">
-			<div class="wrap">
-				<div class="soon"><p>Will be updated soon!</p></div>
-				<nav class="more-themes" aria-label="Research themes">
-					<h2>More research themes</h2>
-					<ul>
-					<li><a href="photon-sources.html"><img src="images/Photon_sources.png" alt="" width="768" height="512" loading="lazy" />Single photon sources</a></li>
-					<li><a href="quantum-memory.html"><img src="images/Q_memory.png" alt="" width="768" height="512" loading="lazy" />Quantum memory based on rare earth ions</a></li>
-					<li><a href="quantum-imaging.html"><img src="images/Imaging_metrology.png" alt="" width="768" height="512" loading="lazy" />Quantum imaging and metrology</a></li>
-					<li><a href="defect-diamond.html"><img src="images/defect_diamond.png" alt="" width="768" height="512" loading="lazy" />Atomic defect centers in diamond</a></li>
-					</ul>
+			<div class="wrap theme-body">
+				<nav class="theme-index" aria-label="Research themes">
+					<h2>Research themes</h2>
+					<ol>
+							<li><a href="photon-sources.html"><span class="spark" aria-hidden="true"></span>Single photon sources</a></li>
+							<li><a href="quantum-memory.html"><span class="spark" aria-hidden="true"></span>Quantum memory based on rare earth ions</a></li>
+							<li><a href="quantum-imaging.html"><span class="spark" aria-hidden="true"></span>Quantum imaging and metrology</a></li>
+							<li><a href="hybrid-network.html" aria-current="page"><span class="spark" aria-hidden="true"></span>Hybrid quantum network</a></li>
+							<li><a href="defect-diamond.html"><span class="spark" aria-hidden="true"></span>Atomic defect centers in diamond</a></li>
+					</ol>
 				</nav>
+				<div>
+					<article class="article">
+						<p>A quantum network links distant quantum devices so that they can share entanglement. Such a network would allow communication whose security rests on the laws of physics, connect small quantum processors into larger machines, and link sensors and clocks across long distances. Photons are the natural carriers for these links, but light is gradually lost in optical fibre, and a quantum state cannot be copied and amplified like an ordinary signal. Long-distance links therefore need quantum repeaters, which build entanglement over shorter sections and join the sections together. Each part of such a network asks for something different: photons at telecom wavelengths for low-loss transmission, memories that hold light for long times, and processors that can carry out logic on stored qubits. No single physical system does all of this well, and that is the starting point for hybrid networks.</p>
+						<p>Quantum key distribution already runs over fibre networks and satellite links in several countries, though without true quantum repeaters. In research laboratories, entanglement has been shared between separate nodes built from trapped ions, neutral atoms, quantum dots, rare-earth-ion memories and nitrogen-vacancy centres in diamond; in 2021, three diamond-based nodes were joined into the first multi-node entanglement network. Hybrid approaches combine the strengths of these platforms, using frequency conversion and pulse shaping to make photons from different systems compatible, and multiplexing in time and frequency to send many signals through each link at once.</p>
+						<p>Our group works on hybrid network architectures and the interfaces they need: matching photons from different sources and memories, connecting solid-state network nodes to ensemble-based memories, and using multiplexing to raise the rate at which entanglement can be shared.</p>
+					</article>
+					<div class="theme-foot">
+						<a class="btn btn-line" href="research.html"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to Research</a>
+						<a class="next-theme" href="defect-diamond.html">
+							<div><small>Next theme</small><span>Atomic defect centers in diamond</span></div>
+							<img src="images/defect_diamond.png" alt="" width="768" height="512" loading="lazy" />
+						</a>
+					</div>
+				</div>
 			</div>
 		</section>
 	</main>
@@ -65,11 +80,11 @@
 	<footer class="site-footer">
 		<div class="wrap footer-grid">
 			<div>
-				<img class="footer-logo" src="images/logo.png" alt="NeQsus Lab" width="130" height="110" loading="lazy" />
+				<img class="footer-logo" src="images/logo-lockup.png" alt="Quantum Network and Sensing Lab" width="228" height="92" loading="lazy" />
 			</div>
 			<div>
 				<h2 class="footer-h">Address</h2>
-				<p>Light and Matter Physics Division<br />Raman Research Institute<br />C. V. Raman Avenue, Sadashivanagar<br />Bengaluru - 560 080 India</p>
+				<p>Light and Matter Physics<br />Raman Research Institute<br />C. V. Raman Avenue, Sadashivanagar<br />Bengaluru - 560 080 India</p>
 			</div>
 			<div>
 				<h2 class="footer-h">Email</h2>
@@ -88,10 +103,10 @@
 			</nav>
 		</div>
 		<div class="wrap footer-base">
-			<p>&copy; <span data-year>2026</span> Quantum Network and Sensing Lab, Raman Research Institute, Bengaluru</p>
+			<span class="spark is-dark" aria-hidden="true"></span><p>&copy; <span data-year>2026</span> Quantum Network and Sensing Lab, Raman Research Institute, Bengaluru</p>
 		</div>
 	</footer>
 
-	<script src="assets/js/site.js?v=1"></script>
+	<script src="assets/js/site.js?v=11"></script>
 </body>
 </html>
