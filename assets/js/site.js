@@ -1,7 +1,7 @@
 /* Quantum Network and Sensing Lab — site script
    1. Menu and header
-   2. Entangled photon pairs: pairs fly from a crystal to two crossing rings of light.
-      Click (or tap) the cover for a burst of pairs.
+   2. Entangled light: soft coloured glows in mirrored pairs, joined by faint threads.
+      Click (or tap) the cover and every pair exchanges colours.
    3. Publications: topic filter and search
    4. Team: profile dialog
    5. Small helpers */
@@ -32,25 +32,34 @@
 		window.addEventListener("scroll", onScroll, { passive: true });
 	}
 
-	/* ---------- 2. Entangled photon pairs: two glowing light cones seen head-on ----------
-	   A pump beam enters a crystal (centre). Photon pairs fly out to two rings, always on
-	   opposite sides of the centre: blue photons to one ring, yellow to the other. Where the
-	   rings cross, the pairs are polarisation-entangled; those two points sparkle.
-	   Click or tap anywhere in the cover for a burst of pairs. */
-	var CYAN = [118, 214, 255], SKY = [170, 210, 255], LEMON = [244, 236, 110], WHITE = [255, 255, 255];
+	/* ---------- 2. Entangled light: soft pairs of coloured light, always mirrored ----------
+	   Each glow has a twin on the opposite side of a shared centre. The twins drift together,
+	   are joined by a faint thread, and now and then exchange colours at the same moment.
+	   Click or tap the cover and every pair exchanges colours. */
+	var PALETTE = [
+		[140, 200, 255],   // sky
+		[150, 236, 206],   // mint
+		[194, 174, 255],   // lavender
+		[255, 192, 164],   // peach
+		[248, 236, 140],   // soft lemon
+		[255, 172, 212],   // blush
+		[120, 226, 240]    // aqua
+	];
+	var WHITE = [255, 255, 255];
 
 	function rgba(c, a) { return "rgba(" + (c[0] | 0) + "," + (c[1] | 0) + "," + (c[2] | 0) + "," + (a < 0 ? 0 : a) + ")"; }
-	function easeOut(t) { return 1 - Math.pow(1 - Math.min(Math.max(t, 0), 1), 3); }
+	function mix(a, b, u) { return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u]; }
+	function smooth(u) { u = Math.min(Math.max(u, 0), 1); return u * u * (3 - 2 * u); }
 
-	function Rings(canvas) {
+	function Twins(canvas) {
 		var live = canvas.getAttribute("data-pair") === "live";
 		var animate = live && !reduceMotion;
 		var host = canvas.parentElement;
 		var ctx = canvas.getContext("2d");
 		var W = 0, H = 0, dpr = 1, narrow = false;
-		var C = { x: 0, y: 0 }, R = 100, D = 50, rot = 0, tilt = 0, tiltTarget = 0;
-		var pairs = [], specks = [], flashes = [], boost = 0;
-		var raf = 0, visible = true, t0 = performance.now(), last = 0, nextEmit = 0, count = 0, emitted = 0;
+		var C = { x: 0, y: 0 }, S = 100, sx = 1, sy = 0.75;
+		var pairs = [], specks = [], ripples = [];
+		var raf = 0, visible = true, t0 = performance.now(), nextSwap = 4, shiftX = 0, shiftTarget = 0;
 
 		function place() {
 			var r = canvas.getBoundingClientRect();
@@ -59,163 +68,106 @@
 			ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 			narrow = W < 760;
 			if (live) {
-				if (narrow) { C.x = W * 0.5; C.y = 188; R = Math.min(W * 0.27, 118); }
-				else { C.x = W * 0.745; C.y = H * 0.46; R = Math.min(W * 0.14, H * 0.27, 220); }
+				if (narrow) { C.x = W * 0.5; C.y = 190; S = Math.min(W * 0.42, 170); sx = 1; sy = 0.62; }
+				else { C.x = W * 0.71; C.y = H * 0.46; S = Math.min(W * 0.26, H * 0.5, 380); sx = 1; sy = 0.78; }
 			} else {
-				if (narrow) { C.x = W * 0.8; C.y = H * 0.34; R = Math.min(W * 0.13, 52); }
-				else { C.x = W * 0.8; C.y = H * 0.56; R = Math.min(W * 0.085, H * 0.27, 108); }
+				if (narrow) { C.x = W * 0.8; C.y = H * 0.34; S = Math.min(W * 0.2, 80); sx = 1; sy = 0.6; }
+				else { C.x = W * 0.78; C.y = H * 0.52; S = Math.min(W * 0.16, H * 0.4, 200); sx = 1; sy = 0.62; }
 			}
-			D = R * 0.55;
-			specks = [];
-			var n = live ? (narrow ? 30 : 60) : 16;
+			var n = live ? (narrow ? 6 : 9) : 6;
+			pairs = [];
 			for (var i = 0; i < n; i++) {
-				var a = Math.random() * 6.283, rr = R * (0.4 + Math.random() * 1.9);
-				specks.push({ a: a, r: rr, w: (Math.random() < 0.5 ? -1 : 1) * (0.02 + Math.random() * 0.05), s: 0.7 + Math.random() * 1.9,
-					c: [CYAN, LEMON, WHITE, SKY][i % 4], p: Math.random() * 6.283 });
+				var a = PALETTE[i % PALETTE.length], b = PALETTE[(i * 3 + 2) % PALETTE.length];
+				pairs.push({
+					th: i / n * 6.283 + Math.random() * 0.5, w: (i % 2 ? 1 : -1) * (0.025 + Math.random() * 0.035),
+					r: 0.25 + 0.75 * ((i * 0.618) % 1), rw: 0.2 + Math.random() * 0.3, rp: Math.random() * 6.283,
+					size: 0.07 + Math.random() * 0.09, ca: a, cb: b, from: [a, b], swapAt: -9
+				});
 			}
-			if (!animate) draw(1.2);
-		}
-
-		// centres of the two rings, the crossing points, and the point on ring A at angle th
-		function geo() {
-			var ang = rot + tilt, cx = Math.cos(ang), sy = Math.sin(ang);
-			var A = { x: C.x - D * cx, y: C.y - D * sy }, B = { x: C.x + D * cx, y: C.y + D * sy };
-			var h = Math.sqrt(R * R - D * D);
-			var I1 = { x: C.x - h * sy, y: C.y + h * cx }, I2 = { x: C.x + h * sy, y: C.y - h * cx };
-			return { A: A, B: B, I1: I1, I2: I2, ang: ang };
-		}
-
-		function emit(t, special) {
-			var g = geo(), th;
-			if (special) {
-				var I = (count++ % 2) ? g.I1 : g.I2;
-				th = Math.atan2(I.y - g.A.y, I.x - g.A.x) - g.ang;     // stored relative to the ring orientation
-			} else {
-				th = Math.random() * 6.283;
+			specks = [];
+			for (var k = 0; k < (live ? (narrow ? 26 : 50) : 14); k++) {
+				specks.push({ x: Math.random(), y: Math.random(), s: 0.6 + Math.random() * 1.4, p: Math.random() * 6.283,
+					c: PALETTE[k % PALETTE.length], v: 0.004 + Math.random() * 0.01 });
 			}
-			pairs.push({ th: th, born: t, dur: 1.25 + Math.random() * 0.5, special: special, done: false });
+			if (!animate) draw(2);
 		}
 
-		function ringStroke(cx, cy, col, t, phase) {
-			var glowW = Math.max(R * 0.09, 7);
-			ctx.lineWidth = glowW * 2.2; ctx.strokeStyle = rgba(col, 0.07 + boost * 0.06);
-			ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.283); ctx.stroke();
-			ctx.lineWidth = glowW; ctx.strokeStyle = rgba(col, 0.16 + boost * 0.12);
-			ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.283); ctx.stroke();
-			// a bright thin line whose brightness travels around the ring
-			var seg = 48;
-			ctx.lineWidth = Math.max(1.3, R * 0.012);
-			for (var i = 0; i < seg; i++) {
-				var a0 = i / seg * 6.283, a1 = (i + 1.15) / seg * 6.283;
-				var k = 0.55 + 0.45 * Math.sin(a0 * 2 + t * 0.9 + phase);
-				ctx.strokeStyle = rgba(col, 0.55 + 0.45 * k);
-				ctx.beginPath(); ctx.arc(cx, cy, R, a0, a1); ctx.stroke();
-			}
+		function colours(p, t) {
+			var u = smooth((t - p.swapAt) / 1.6);
+			return [mix(p.from[0], p.ca, u), mix(p.from[1], p.cb, u)];
+		}
+		function swap(p, t) {
+			var now = colours(p, t);
+			p.from = now; var tmp = p.ca; p.ca = p.cb; p.cb = tmp; p.swapAt = t;
 		}
 
-		function glow(x, y, r, col, a) {
+		function blob(x, y, r, c, a) {
 			var g = ctx.createRadialGradient(x, y, 0, x, y, r);
-			g.addColorStop(0, rgba(col, a)); g.addColorStop(0.4, rgba(col, a * 0.35)); g.addColorStop(1, rgba(col, 0));
+			g.addColorStop(0, rgba(c, a)); g.addColorStop(0.45, rgba(c, a * 0.45)); g.addColorStop(1, rgba(c, 0));
 			ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.283); ctx.fill();
-		}
-
-		function sparkle(x, y, s, a, spin) {
-			ctx.save(); ctx.translate(x, y); ctx.rotate(spin);
-			ctx.fillStyle = rgba(WHITE, a);
-			ctx.beginPath();
-			for (var i = 0; i < 4; i++) {
-				var q = i * Math.PI / 2;
-				ctx.lineTo(Math.cos(q) * s, Math.sin(q) * s);
-				ctx.lineTo(Math.cos(q + Math.PI / 4) * s * 0.22, Math.sin(q + Math.PI / 4) * s * 0.22);
-			}
-			ctx.closePath(); ctx.fill(); ctx.restore();
 		}
 
 		function draw(t) {
 			ctx.clearRect(0, 0, W, H);
-			var g = geo(), sc = R / 200;
+			var cx = C.x + shiftX;
 
-			// soft light behind the source, a little blue on one side and yellow on the other
-			glow(C.x, C.y, R * 2.3, WHITE, 0.10);
-			glow(g.A.x, g.A.y, R * 1.6, CYAN, 0.18);
-			glow(g.B.x, g.B.y, R * 1.6, LEMON, 0.13);
-
-			// drifting specks of light
-			for (var i = 0; i < specks.length; i++) {
-				var sp = specks[i], a = sp.a + (animate ? t * sp.w : 0);
-				var tw = animate ? 0.3 + 0.7 * (0.5 + 0.5 * Math.sin(t * 1.6 + sp.p)) : 0.6;
-				ctx.fillStyle = rgba(sp.c, 0.7 * tw);
-				ctx.beginPath(); ctx.arc(C.x + Math.cos(a) * sp.r * 1.25, C.y + Math.sin(a) * sp.r * 0.85, sp.s * Math.max(sc, 0.55), 0, 6.283); ctx.fill();
+			// faint specks of light, slowly rising
+			for (var k = 0; k < specks.length; k++) {
+				var sp = specks[k], yy = ((sp.y - (animate ? t * sp.v : 0)) % 1 + 1) % 1;
+				var tw = animate ? 0.25 + 0.5 * (0.5 + 0.5 * Math.sin(t * 1.3 + sp.p)) : 0.5;
+				ctx.fillStyle = rgba(sp.c, tw);
+				ctx.beginPath(); ctx.arc(sp.x * W, yy * H, sp.s, 0, 6.283); ctx.fill();
 			}
 
-			ctx.globalCompositeOperation = "lighter";
-			ringStroke(g.A.x, g.A.y, CYAN, t, 0);
-			ringStroke(g.B.x, g.B.y, LEMON, t, 2.1);
-
-			// photon pairs flying out from the crystal
-			for (var k = pairs.length - 1; k >= 0; k--) {
-				var p = pairs[k], age = t - p.born, u = easeOut(age / p.dur);
-				var th = p.th + g.ang;
-				var Pa = { x: g.A.x + R * Math.cos(th), y: g.A.y + R * Math.sin(th) };
-				var Pb = { x: 2 * C.x - Pa.x, y: 2 * C.y - Pa.y };
-				if (age > p.dur && !p.done) {
-					p.done = true;
-					flashes.push({ x: Pa.x, y: Pa.y, c: p.special ? WHITE : CYAN, t: t, big: p.special });
-					flashes.push({ x: Pb.x, y: Pb.y, c: p.special ? WHITE : LEMON, t: t, big: p.special });
-				}
-				if (age > p.dur + 0.05) { pairs.splice(k, 1); continue; }
-				var uT = easeOut((age - 0.16) / p.dur);
-				[[Pa, p.special ? WHITE : CYAN], [Pb, p.special ? WHITE : LEMON]].forEach(function (o) {
-					var hx = C.x + (o[0].x - C.x) * u, hy = C.y + (o[0].y - C.y) * u;
-					var tx = C.x + (o[0].x - C.x) * uT, ty = C.y + (o[0].y - C.y) * uT;
-					var lg = ctx.createLinearGradient(tx, ty, hx, hy);
-					lg.addColorStop(0, rgba(o[1], 0)); lg.addColorStop(1, rgba(o[1], 0.85));
-					ctx.strokeStyle = lg; ctx.lineWidth = Math.max(2, 3.2 * sc); ctx.lineCap = "round";
-					ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(hx, hy); ctx.stroke();
-					glow(hx, hy, Math.max(9, 15 * sc) * (p.special ? 1.5 : 1), o[1], 0.9);
-				});
-				if (p.special) {   // the entangled pair: a faint thread joins the two photons in flight
-					var hx1 = C.x + (Pa.x - C.x) * u, hy1 = C.y + (Pa.y - C.y) * u;
-					ctx.strokeStyle = rgba(WHITE, 0.22 * (1 - u * 0.6)); ctx.lineWidth = 1;
-					ctx.beginPath(); ctx.moveTo(hx1, hy1); ctx.lineTo(2 * C.x - hx1, 2 * C.y - hy1); ctx.stroke();
-				}
+			var pos = [];
+			for (var i = 0; i < pairs.length; i++) {
+				var p = pairs[i];
+				var th = p.th + (animate ? t * p.w : 0);
+				var rr = S * p.r * (1 + p.rw * 0.35 * Math.sin((animate ? t * 0.35 : 0) + p.rp));
+				var dx = Math.cos(th) * rr * sx, dy = Math.sin(th) * rr * sy;
+				var cols = colours(p, t);
+				pos.push({ ax: cx + dx, ay: C.y + dy, bx: cx - dx, by: C.y - dy, ca: cols[0], cb: cols[1], p: p, th: th });
 			}
 
-			// small flashes where photons reach the rings
-			for (var f = flashes.length - 1; f >= 0; f--) {
-				var fl = flashes[f], fa = (t - fl.t) / (fl.big ? 0.9 : 0.55);
-				if (fa > 1) { flashes.splice(f, 1); continue; }
-				glow(fl.x, fl.y, Math.max(12, 26 * sc) * (fl.big ? 2 : 1) * (0.6 + fa), fl.c, 0.7 * (1 - fa));
+			// threads between twins: a gentle curve that bends past the centre
+			for (var j = 0; j < pos.length; j++) {
+				var q = pos[j], br = 0.5 + 0.5 * Math.sin((animate ? t * 0.5 : 0.8) + j * 1.7);
+				var lg = ctx.createLinearGradient(q.ax, q.ay, q.bx, q.by);
+				lg.addColorStop(0, rgba(q.ca, 0.05 + 0.2 * br)); lg.addColorStop(0.5, rgba(WHITE, 0.04 + 0.1 * br)); lg.addColorStop(1, rgba(q.cb, 0.05 + 0.2 * br));
+				ctx.strokeStyle = lg; ctx.lineWidth = 1.1;
+				var bend = S * 0.18 * (j % 2 ? 1 : -1);
+				var mx = cx - Math.sin(q.th) * bend, my = C.y + Math.cos(q.th) * bend * sy;
+				ctx.beginPath(); ctx.moveTo(q.ax, q.ay); ctx.quadraticCurveTo(mx, my, q.bx, q.by); ctx.stroke();
 			}
 
-			// the two crossing points: entangled photons are found here
-			var pulse = animate ? 0.5 + 0.5 * Math.sin(t * 2.4) : 0.7;
-			[g.I1, g.I2].forEach(function (I, j) {
-				glow(I.x, I.y, Math.max(18, 34 * sc) * (1 + 0.25 * pulse + boost * 0.5), WHITE, 0.55);
-				glow(I.x, I.y, Math.max(26, 52 * sc), j ? LEMON : CYAN, 0.25);
-				sparkle(I.x, I.y, Math.max(9, 17 * sc) * (0.85 + 0.3 * pulse), 0.95, (animate ? t * 0.5 : 0.3) + j);
-			});
+			// the twins themselves: soft, overlapping glows
+			for (var m = 0; m < pos.length; m++) {
+				var o = pos[m], rad = S * o.p.size * (live ? 1 : 1.1);
+				var breathe = animate ? 1 + 0.08 * Math.sin(t * 0.9 + m) : 1;
+				blob(o.ax, o.ay, rad * 2.2 * breathe, o.ca, 0.55);
+				blob(o.bx, o.by, rad * 2.2 * breathe, o.cb, 0.55);
+				blob(o.ax, o.ay, rad * 0.5, WHITE, 0.3);
+				blob(o.bx, o.by, rad * 0.5, WHITE, 0.3);
+			}
 
-			// the crystal and the pump beam (seen end-on)
-			glow(C.x, C.y, Math.max(16, 30 * sc) * (1 + 0.12 * pulse + boost), WHITE, 0.75);
-			ctx.globalCompositeOperation = "source-over";
-			var cs = Math.max(6, 11 * sc);
-			ctx.save(); ctx.translate(C.x, C.y); ctx.rotate(Math.PI / 4 + (animate ? t * 0.4 : 0));
-			var cg = ctx.createLinearGradient(-cs, -cs, cs, cs);
-			cg.addColorStop(0, rgba(CYAN, 1)); cg.addColorStop(0.5, rgba(WHITE, 1)); cg.addColorStop(1, rgba(LEMON, 1));
-			ctx.fillStyle = cg; ctx.fillRect(-cs, -cs, cs * 2, cs * 2);
-			ctx.restore();
+			// soft rings spreading out after a click
+			for (var r = ripples.length - 1; r >= 0; r--) {
+				var f = (t - ripples[r]) / 2.2;
+				if (f > 1) { ripples.splice(r, 1); continue; }
+				ctx.strokeStyle = rgba(WHITE, 0.25 * (1 - f)); ctx.lineWidth = 1.5;
+				ctx.beginPath(); ctx.ellipse(cx, C.y, S * (0.15 + f * 1.1), S * (0.15 + f * 1.1) * sy, 0, 0, 6.283); ctx.stroke();
+			}
+
+			blob(cx, C.y, S * 0.18, WHITE, 0.14);
 		}
 
 		function frame(now) {
 			raf = 0;
-			var t = (now - t0) / 1000, dt = Math.min(t - last, 0.05); last = t;
-			rot = -0.12 + 0.1 * Math.sin(t * 0.18);
-			tilt += (tiltTarget - tilt) * Math.min(1, dt * 3);
-			boost = Math.max(0, boost - dt * 1.2);
-			if (t > nextEmit) {
-				emit(t, ++emitted % 4 === 0);
-				nextEmit = t + (narrow ? 0.26 : 0.17);
+			var t = (now - t0) / 1000;
+			shiftX += (shiftTarget - shiftX) * 0.04;
+			if (t > nextSwap) {                       // one pair exchanges colours now and then
+				swap(pairs[Math.floor(Math.random() * pairs.length)], t);
+				nextSwap = t + 3 + Math.random() * 2.5;
 			}
 			draw(t);
 			if (visible && !document.hidden) raf = requestAnimationFrame(frame);
@@ -227,15 +179,14 @@
 			host.addEventListener("click", function (e) {
 				if (e.target.closest("a, button")) return;
 				var t = (performance.now() - t0) / 1000;
-				emit(t, true); emit(t, true);
-				for (var i = 0; i < 12; i++) emit(t + i * 0.02, false);
-				boost = 1;
+				pairs.forEach(function (p) { swap(p, t); });
+				ripples.push(t);
 			});
 			host.addEventListener("pointermove", function (e) {
 				var r = host.getBoundingClientRect();
-				tiltTarget = ((e.clientX - r.left) / r.width - 0.5) * 0.35;
+				shiftTarget = ((e.clientX - r.left) / r.width - 0.5) * S * 0.12;
 			});
-			host.addEventListener("pointerleave", function () { tiltTarget = 0; });
+			host.addEventListener("pointerleave", function () { shiftTarget = 0; });
 		}
 
 		place();
@@ -246,13 +197,11 @@
 				new IntersectionObserver(function (en) { visible = en[0].isIntersecting; if (visible) start(); else stop(); }).observe(canvas);
 			}
 			document.addEventListener("visibilitychange", function () { if (document.hidden) stop(); else start(); });
-			// start with a few pairs already in flight
-			for (var i = 0; i < 6; i++) pairs.push({ th: Math.random() * 6.283, born: -i * 0.22, dur: 1.4, special: i === 2, done: false });
 			start();
 		}
 	}
 
-	document.querySelectorAll("canvas[data-pair]").forEach(function (c) { if (c.getContext) Rings(c); });
+	document.querySelectorAll("canvas[data-pair]").forEach(function (c) { if (c.getContext) Twins(c); });
 
 	/* ---------- 3. Publications: topic filter and search ---------- */
 	var pubList = document.querySelector("[data-pubs]");
