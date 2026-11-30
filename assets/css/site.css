@@ -586,54 +586,52 @@ main { overflow-x: clip; }
 
 .pubr-strip {
 	position: relative; isolation: isolate; overflow: hidden; margin-top: clamp(2.5rem, 5vw, 3.5rem);
-	width: 100%; aspect-ratio: 4 / 1; min-height: 17rem; display: flex; align-items: center;
-	padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1.25rem, 4vw, 4rem);
-	background: linear-gradient(120deg, #0b2a6b 0%, #1546b0 45%, #2a78de 80%, #3d95ef 100%);
-}
-.pubr-strip::before {
-	content: ""; position: absolute; inset: -30%; z-index: -1; pointer-events: none;
+	width: 100%; aspect-ratio: 5 / 1; min-height: 13rem;
 	background:
-		radial-gradient(28% 55% at 88% 20%, rgba(241, 234, 95, 0.42), rgba(241, 234, 95, 0) 70%),
-		radial-gradient(30% 60% at 8% 90%, rgba(120, 226, 240, 0.35), rgba(120, 226, 240, 0) 70%),
-		radial-gradient(25% 50% at 50% 0%, rgba(194, 174, 255, 0.28), rgba(194, 174, 255, 0) 70%),
-		radial-gradient(22% 45% at 62% 105%, rgba(241, 234, 95, 0.22), rgba(241, 234, 95, 0) 70%);
-	animation: aurora 30s ease-in-out infinite alternate;
+		radial-gradient(28% 70% at 0% 50%, rgba(61, 149, 239, 0.5), rgba(61, 149, 239, 0) 70%),
+		radial-gradient(26% 70% at 100% 50%, rgba(241, 234, 95, 0.55), rgba(241, 234, 95, 0) 70%),
+		radial-gradient(14% 40% at 27% 22%, rgba(194, 174, 255, 0.45), rgba(194, 174, 255, 0) 70%),
+		radial-gradient(14% 40% at 63% 80%, rgba(150, 236, 206, 0.45), rgba(150, 236, 206, 0) 70%),
+		radial-gradient(12% 36% at 75% 22%, rgba(255, 192, 164, 0.4), rgba(255, 192, 164, 0) 70%),
+		radial-gradient(12% 36% at 40% 82%, rgba(120, 226, 240, 0.4), rgba(120, 226, 240, 0) 70%),
+		radial-gradient(40% 60% at 50% 50%, #ffffff, rgba(255, 255, 255, 0) 80%),
+		linear-gradient(180deg, #e9f2ff 0%, #f6f9ff 45%, #eef5ff 100%);
 }
-/* two soft arcs of light, in yellow and sky blue */
-.pubr-strip::after {
-	content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0.55;
-	background:
-		radial-gradient(120% 140% at 50% 200%, transparent 62%, rgba(241, 234, 95, 0.55) 62.3%, transparent 63%),
-		radial-gradient(110% 150% at 50% -110%, transparent 62%, rgba(156, 201, 255, 0.6) 62.3%, transparent 63%);
+.pubr-art { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; }
+.pw { animation: pw-drift 40s linear infinite; }
+.pw-b { animation-duration: 28s; animation-direction: reverse; }
+.pw-c { animation-duration: 60s; }
+.pw-d { animation-duration: 75s; animation-direction: reverse; }
+.pw-e { animation-duration: 32s; animation-direction: reverse; }
+.pw-f { animation-duration: 46s; }
+@keyframes pw-drift { from { transform: translateX(0); } to { transform: translateX(-1500px); } }
+
+.pubr-spark {
+	position: absolute; z-index: -1; width: var(--s); height: var(--s); border-radius: 50%;
+	background: radial-gradient(circle, #fff 0%, rgba(241, 234, 95, 0.9) 40%, rgba(241, 234, 95, 0) 72%);
+	animation: twinkle 4s ease-in-out infinite; animation-delay: calc(-1 * var(--t));
 }
-.pubr-grid {
-	width: 100%; max-width: 90rem; margin: 0 auto; padding: 0; list-style: none;
-	display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(0.6rem, 1.2vw, 1rem);
+.pubr-spark:nth-of-type(3n) { background: radial-gradient(circle, #fff 0%, rgba(156, 201, 255, 0.95) 40%, rgba(156, 201, 255, 0) 72%); }
+@keyframes twinkle { 0%, 100% { opacity: 0.25; transform: scale(0.8); } 50% { opacity: 1; transform: scale(1.4); } }
+
+.pubr-logos { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; }
+.pubr-logo {
+	position: absolute; left: var(--x); top: var(--y); width: var(--w);
+	transform: translate(-50%, -50%);
+	animation: logo-float 8s ease-in-out infinite alternate; animation-delay: calc(var(--d) * -1.1s);
 }
-.pubr-tile {
-	grid-column: span var(--span); display: grid; place-items: center; container-type: size;
-	height: clamp(5rem, 8.5vw, 7.5rem); padding: clamp(0.8rem, 1.6vw, 1.3rem) clamp(1rem, 2vw, 1.8rem); border-radius: 22px;
-	border: 1.5px solid transparent;
-	box-shadow: 0 22px 40px -26px rgba(5, 20, 60, 0.85);
-	animation: tile-float 7s ease-in-out infinite alternate; animation-delay: calc(var(--d) * -0.9s);
-	transition: transform 0.3s;
+/* a soft white mist behind each logo, so it rests on light without a box */
+.pubr-logo::before {
+	content: ""; position: absolute; inset: -55% -22%; z-index: -1; border-radius: 50%;
+	background: radial-gradient(closest-side, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.6) 55%, rgba(255, 255, 255, 0));
 }
-.pubr-tile.is-light { background: linear-gradient(#fff, #fff) padding-box, linear-gradient(140deg, var(--sky), #fff 45%, var(--lemon)) border-box; }
-.pubr-tile.is-dark {
-	background: linear-gradient(150deg, #0b2a6b, #1546b0) padding-box, linear-gradient(140deg, var(--lemon), var(--sky) 50%, rgba(255, 255, 255, 0.4)) border-box;
-}
-.pubr-tile img { display: block; width: auto; height: auto; max-width: 100%; max-height: min(var(--h), 100%); }
-@supports (height: 1cqh) { .pubr-tile img { max-height: min(var(--h), 100cqh); max-width: 100cqw; } }
-.pubr-grid li:nth-child(n+5) { position: relative; left: clamp(0.5rem, 2vw, 2rem); }
-.pubr-grid li:nth-child(-n+4) { position: relative; left: calc(-1 * clamp(0.5rem, 2vw, 2rem)); }
-@keyframes tile-float { from { transform: translateY(-4px); } to { transform: translateY(4px); } }
+.pubr-logo img { display: block; width: 100%; height: auto; transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.pubr-logo:hover img { transform: scale(1.06); }
+@keyframes logo-float { from { margin-top: -3px; } to { margin-top: 3px; } }
 
 @media (max-width: 760px) {
-	.pubr-strip { aspect-ratio: auto; }
-	.pubr-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-	.pubr-tile { grid-column: span 1; height: 4.75rem; padding: 0.75rem 0.9rem; border-radius: 18px; }
-	.pubr-grid li:nth-child(n) { left: 0; }
-	.pubr-tile img { max-height: min(calc(var(--h) * 0.6), 100%); }
-	@supports (height: 1cqh) { .pubr-tile img { max-height: min(calc(var(--h) * 0.6), 100cqh); } }
+	.pubr-strip { aspect-ratio: auto; min-height: 0; padding: 4.5rem 1.25rem 4.75rem; }
+	.pubr-logos { position: static; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem 1.25rem; align-items: center; justify-items: center; }
+	.pubr-logo { position: relative; left: auto; top: auto; transform: none; width: calc(var(--w) * 4.8); max-width: 100%; }
 }
-@media (prefers-reduced-motion: reduce) { .pubr-strip::before, .pubr-tile { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .pw, .pubr-spark, .pubr-logo { animation: none; } }
