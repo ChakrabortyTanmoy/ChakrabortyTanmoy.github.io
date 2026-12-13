@@ -469,8 +469,8 @@ main :focus-visible { outline-color: var(--azure); }
 
 /* ---------- Team ---------- */
 
-.people { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1.1rem, 2vw, 1.6rem); }
-@media (max-width: 1180px) { .people { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.people { --gap: clamp(1.25rem, 2.6vw, 2rem); display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap); }
+.people > .person { flex: 0 0 calc((100% - 2 * var(--gap)) / 3); min-width: 0; }
 .person {
 	display: flex; flex-direction: column; padding: 12px; border-radius: 32px; border: 1.5px solid transparent;
 	background: linear-gradient(#fff, #fff) padding-box, linear-gradient(140deg, var(--bright), var(--sky) 45%, var(--lemon)) border-box;
@@ -516,10 +516,11 @@ main :focus-visible { outline-color: var(--azure); }
 .opening-icon .open-icon { width: 60%; height: auto; color: #fff; }
 
 @media (max-width: 1000px) {
-	.people { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.people > .person { flex-basis: calc((100% - var(--gap)) / 2); }
 }
 @media (max-width: 760px) {
-	.people, .openings-grid { grid-template-columns: 1fr; }
+	.openings-grid { grid-template-columns: 1fr; }
+	.people > .person { flex-basis: 100%; }
 	.opening { padding: 1.4rem; gap: 1.1rem; }
 	.person-photo { aspect-ratio: 1 / 1; }
 	.opening-icon { width: 3.5rem; height: 3.5rem; border-radius: 16px; }
