@@ -469,7 +469,7 @@ main :focus-visible { outline-color: var(--azure); }
 
 /* ---------- Team ---------- */
 
-.people { --gap: clamp(1.25rem, 2.6vw, 2rem); display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap); }
+.people { --gap: clamp(1.25rem, 2.6vw, 2rem); display: flex; flex-wrap: wrap; justify-content: flex-start; gap: var(--gap); }
 .people > .person { flex: 0 0 calc((100% - 2 * var(--gap)) / 3); min-width: 0; }
 .person {
 	display: flex; flex-direction: column; padding: 12px; border-radius: 32px; border: 1.5px solid transparent;
