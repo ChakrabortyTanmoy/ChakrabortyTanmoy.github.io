@@ -551,38 +551,47 @@ main { overflow-x: clip; }
 /* ---------- About: text over the lab photo ---------- */
 
 .about-band {
-	position: relative; overflow: hidden; isolation: isolate; border-radius: 32px;
-	min-height: 30rem; display: flex; align-items: center; padding: clamp(2.5rem, 6vw, 5rem);
-	background: linear-gradient(115deg, #f4f8ff 0%, #ecf3ff 40%, #dce9fd 75%, #cfe0fb 100%);
+	position: relative; isolation: isolate; min-height: 32rem; display: flex; align-items: center;
+	padding: clamp(3rem, 6vw, 5rem) clamp(0rem, 2vw, 2rem);
 }
-/* the photo: faint, cool, and fading out towards the text */
-.about-band::after {
-	content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 32%; z-index: -2;
-	background: url("../../images/lab-photo-tint.jpg") center / cover no-repeat;
-	opacity: 0.55; filter: saturate(0.75);
-	-webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.6) 35%, #000 70%);
-	mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.6) 35%, #000 70%);
-}
-/* soft cool light over everything */
-.about-band::before {
-	content: ""; position: absolute; inset: 0; z-index: -1;
+/* everything behind the text: photo, colour ribbons and light; it fades into the page on all sides */
+.about-bg {
+	position: absolute; z-index: -1; inset: -10% -5%; overflow: hidden; pointer-events: none;
+	-webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 92%, transparent 100%), linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+	-webkit-mask-composite: source-in;
+	mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 92%, transparent 100%), linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+	mask-composite: intersect;
 	background:
-		radial-gradient(60% 80% at 100% 0%, rgba(61, 149, 239, 0.22), rgba(61, 149, 239, 0) 70%),
-		radial-gradient(50% 70% at 85% 100%, rgba(120, 226, 240, 0.2), rgba(120, 226, 240, 0) 70%),
-		linear-gradient(90deg, rgba(244, 248, 255, 0.9) 0%, rgba(244, 248, 255, 0.55) 40%, rgba(244, 248, 255, 0) 70%);
+		radial-gradient(70% 90% at 80% 50%, rgba(156, 201, 255, 0.35), rgba(156, 201, 255, 0) 75%),
+		radial-gradient(40% 60% at 95% 15%, rgba(241, 234, 95, 0.25), rgba(241, 234, 95, 0) 75%);
+}
+.about-photo {
+	position: absolute; top: 4%; bottom: 4%; right: 3%; width: 60%;
+	background: url("../../images/lab-photo-tint.jpg") center / cover no-repeat;
+	opacity: 0.5; filter: saturate(0.85);
+	-webkit-mask-image: radial-gradient(ellipse 60% 62% at 58% 50%, #000 30%, rgba(0, 0, 0, 0.5) 55%, transparent 78%);
+	mask-image: radial-gradient(ellipse 60% 62% at 58% 50%, #000 30%, rgba(0, 0, 0, 0.5) 55%, transparent 78%);
+	animation: about-breathe 18s ease-in-out infinite alternate;
+}
+@keyframes about-breathe { from { transform: scale(1); } to { transform: scale(1.05); } }
+.about-art { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* a soft pool of light behind the text, so it reads clearly */
+.about-bg::after {
+	content: ""; position: absolute; inset: 0;
+	background: radial-gradient(36% 52% at 24% 50%, rgba(245, 248, 255, 0.85), rgba(245, 248, 255, 0.35) 60%, rgba(245, 248, 255, 0) 85%);
 }
 .about-text { position: relative; max-width: 36rem; }
 .about-text h2 { max-width: 15ch; font-size: clamp(1.9rem, 1.3rem + 1.9vw, 2.8rem); letter-spacing: -0.035em; }
 .about-text .lead { margin: 0; color: var(--ink); }
 @media (max-width: 760px) {
-	.about-band { display: block; min-height: 0; padding: 2rem 1.5rem 16rem; background: linear-gradient(180deg, #f4f8ff 0%, #ecf3ff 55%, #d6e6fd 100%); }
-	.about-band::after {
-		top: 60%; left: 0;
-		-webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.6) 35%, #000 75%);
-		mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.6) 35%, #000 75%);
-	}
-	.about-band::before { background: radial-gradient(80% 50% at 50% 100%, rgba(61, 149, 239, 0.22), rgba(61, 149, 239, 0) 70%); }
+	.about-band { display: block; min-height: 0; padding: 2rem 0 17rem; }
+	.about-bg { inset: -4% -6%; }
+	.about-photo { top: auto; bottom: 0; right: 0; left: 0; width: auto; height: 46%;
+		-webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 60%, #000 30%, transparent 78%);
+		mask-image: radial-gradient(ellipse 70% 70% at 50% 60%, #000 30%, transparent 78%); }
+	.about-bg::after { background: radial-gradient(80% 45% at 50% 25%, rgba(245, 248, 255, 0.92), rgba(245, 248, 255, 0) 80%); }
 }
+@media (prefers-reduced-motion: reduce) { .about-photo { animation: none; } }
 
 /* ---------- Publications: strip of publishers ---------- */
 
