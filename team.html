@@ -9,7 +9,7 @@
 	<link rel="icon" type="image/png" sizes="64x64" href="images/favicon-64.png" />
 	<link rel="apple-touch-icon" href="images/favicon.png" />
 	<link rel="preload" href="assets/fonts/sora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-	<link rel="stylesheet" href="assets/css/site.css?v=33" />
+	<link rel="stylesheet" href="assets/css/site.css?v=34" />
 </head>
 <body>
 	<a class="skip-link" href="#main">Skip to content</a>
@@ -108,14 +108,100 @@
 		</section>
 		<dialog class="profile-dialog" id="pi-profile" aria-labelledby="pi-name">
 			<button class="dialog-close" type="button" data-close-dialog aria-label="Close profile"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
-			<div class="profile-inner">
-				<img src="images/Tanmoy.jpg" alt="" width="2001" height="1882" loading="lazy" />
-				<div>
+			<header class="pf-head">
+				<img class="pf-photo" src="images/Tanmoy.jpg" alt="" width="2001" height="1882" loading="lazy" />
+				<div class="pf-id">
+					<p class="pf-kicker">Principal Investigator</p>
 					<h2 id="pi-name">Dr. Tanmoy Chakraborty</h2>
-					<p class="member-role">Principal Investigator</p>
-					<p class="member-text">Associate Professor, Light and Matter Physics, Raman Research Institute</p>
-					<p>Tanmoy Chakraborty earned his Ph.D. from IISER-Kolkata in 2015. He subsequently held postdoctoral positions at TU Dortmund (Germany), Stockholm University (Sweden), and Hasselt University (Belgium), specializing in nitrogen-vacancy centers and quantum control. In 2020, he joined QuTech in TU Delft, Netherlands focusing his research on frequency-multiplexed quantum repeaters and hybrid networks. Since January 2023, he has served as a Senior Scientist at A*STAR’s Quantum Innovation Centre, Singapore, where his research focuses on nonlinear interferometry-based quantum sensing and imaging. Subsequently he worked as an assistant professor in PRL Ahmedabad. Currently he is an associate professor in the Raman Research Institute, Bengaluru.</p>
-					<p>Email: <a href="mailto:tanmoy@rri.res.in">tanmoy@rri.res.in</a></p>
+					<p class="pf-title">Associate Professor<br />Light and Matter Physics Division, Raman Research Institute, Bengaluru</p>
+					<div class="pf-links">
+						<a class="btn btn-lemon" href="mailto:tanmoy@rri.res.in"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4h11v8h-11zM2.8 4.3 8 8.6l5.2-4.3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>tanmoy@rri.res.in</a>
+						<a class="btn btn-glass" href="https://www.linkedin.com/feed/foryou/" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 6.2h2.2V13H3.2zM4.3 2.8a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM6.8 6.2h2.1v.95h.03c.3-.55 1-1.12 2.07-1.12 2.2 0 2.6 1.45 2.6 3.33V13h-2.2V9.8c0-.77-.02-1.75-1.07-1.75-1.07 0-1.24.84-1.24 1.7V13H6.8z" fill="currentColor"/></svg>LinkedIn</a>
+					</div>
+				</div>
+			</header>
+			<div class="pf-body">
+				<div class="pf-intro">
+					<p>Tanmoy Chakraborty is an experimental physicist working on quantum networks and on quantum sensing and imaging. He leads the Quantum Network and Sensing Lab at the Raman Research Institute, Bengaluru, where the group builds sources of single photons and photon pairs, rare-earth-ion quantum memories, nonlinear interferometers and spin systems in diamond.</p>
+					<p>Before joining RRI, he worked in Germany, Sweden, Belgium, the Netherlands and Singapore, and at the Physical Research Laboratory, Ahmedabad.</p>
+				</div>
+				<div class="pf-grid">
+					<section class="pf-block">
+						<h3>Career</h3>
+						<ol class="pf-timeline">
+							<li class="is-now">
+								<p class="pf-years"><span>2026 –</span> <span>now</span></p>
+								<div><h4>Associate Professor</h4><p class="pf-place">Raman Research Institute, Bengaluru</p><p class="pf-focus">Quantum networks, sensing and imaging. Research visit to A*STAR Q.InC, Singapore, Aug–Nov 2026</p></div>
+							</li>
+							<li>
+								<p class="pf-years"><span>2024 –</span> <span>2026</span></p>
+								<div><h4>Assistant Professor</h4><p class="pf-place">Physical Research Laboratory, Ahmedabad</p><p class="pf-focus">Quantum sensing experiments and quantum communication</p></div>
+							</li>
+							<li>
+								<p class="pf-years"><span>2023 –</span> <span>2024</span></p>
+								<div><h4>Senior Scientist I</h4><p class="pf-place">A*STAR Quantum Innovation Centre (Q.InC), Singapore</p><p class="pf-focus">Nonlinear interferometry for infrared sensing and imaging</p></div>
+							</li>
+							<li>
+								<p class="pf-years"><span>2020 –</span> <span>2022</span></p>
+								<div><h4>Postdoctoral Researcher</h4><p class="pf-place">QuTech, TU Delft, the Netherlands</p><p class="pf-focus">Frequency-multiplexed quantum repeaters and hybrid networks</p></div>
+							</li>
+							<li>
+								<p class="pf-years"><span>2018 –</span> <span>2019</span></p>
+								<div><h4>Postdoctoral Researcher</h4><p class="pf-place">IMO-IMOMEC, Hasselt University, Belgium</p><p class="pf-focus">Germanium-vacancy and NV centres in diamond</p></div>
+							</li>
+							<li>
+								<p class="pf-years"><span>2017 –</span> <span>2018</span></p>
+								<div><h4>Visiting Postdoctoral Researcher</h4><p class="pf-place">Stockholm University, Sweden</p><p class="pf-focus">Single-photon emitters in diamond and silicon carbide</p></div>
+							</li>
+							<li>
+								<p class="pf-years"><span>2014 –</span> <span>2017</span></p>
+								<div><h4>Postdoctoral Researcher</h4><p class="pf-place">TU Dortmund, Germany</p><p class="pf-focus">Spin control of NV centres and diamond for quantum sensing</p></div>
+							</li>
+							<li>
+								<p class="pf-years"><span>2009 –</span> <span>2015</span></p>
+								<div><h4>PhD in Physics</h4><p class="pf-place">IISER Kolkata</p><p class="pf-focus">Quantum correlations in molecular and spin-chain magnets</p></div>
+							</li>
+							<li>
+								<p class="pf-years"><span>2008</span></p>
+								<div><h4>MSc in Physics</h4><p class="pf-place">IIEST Shibpur</p></div>
+							</li>
+						</ol>
+					</section>
+					<div class="pf-side">
+						<section class="pf-block">
+							<h3>Research funding</h3>
+							<ul class="pf-funding">
+							<li>
+								<span class="pf-role is-pi">PI</span>
+								<h4>Prime Minister Early Career Research Grant (PM-ECRG)</h4>
+								<p class="pf-funder">ANRF, Government of India</p>
+								<p class="pf-project">Interferometry-based mid-infrared metrology of magneto-optical properties with undetected photons</p>
+							</li>
+							<li>
+								<span class="pf-role">Co-PI</span>
+								<h4>Advanced Research Grant (ARG)</h4>
+								<p class="pf-funder">ANRF, Government of India</p>
+								<p class="pf-project">Development of a frequency-tunable quantum light source using an optical microcavity</p>
+							</li>
+							<li>
+								<span class="pf-role">Co-PI</span>
+								<h4>Quantum Biotechnology</h4>
+								<p class="pf-funder">Department of Biotechnology (DBT), Government of India</p>
+								<p class="pf-project">Accelerating quantum imaging of biological organisms</p>
+							</li>
+							</ul>
+						</section>
+						<section class="pf-block">
+							<h3>Fellowships and recognition</h3>
+							<ul class="pf-recog">
+							<li><span class="pf-yr">2021</span><span>Work on NV centres in ultrapure diamond highlighted in Nature</span></li>
+							<li><span class="pf-yr">2019</span><span>BOF Incoming Mobility Fellowship, Belgium</span></li>
+							<li><span class="pf-yr">2014</span><span>Measuring entanglement from heat capacity highlighted in Nature Physics</span></li>
+							<li><span class="pf-yr">2013</span><span>DAAD exchange fellowship, University of Göttingen, Germany</span></li>
+							<li><span class="pf-yr"></span><span>Two journal cover articles: Optica Quantum (2025) and ACS Appl. Nano Mater. (2024)</span></li>
+							</ul>
+						</section>
+					</div>
 				</div>
 			</div>
 		</dialog>
@@ -151,6 +237,6 @@
 		</div>
 	</footer>
 
-	<script src="assets/js/site.js?v=33"></script>
+	<script src="assets/js/site.js?v=34"></script>
 </body>
 </html>
