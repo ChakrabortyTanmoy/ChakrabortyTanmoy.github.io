@@ -565,6 +565,11 @@ main :focus-visible { outline-color: var(--azure); }
 .person-sub { margin: 0.45rem 0 0; color: var(--muted); font-size: 1rem; line-height: 1.5; }
 .person-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: auto; padding-top: 1.2rem; }
 .person-actions .btn { min-height: 42px; padding: 0.65em 1.15em; font-size: 0.86rem; }
+.person-mail { display: inline-flex; align-items: center; gap: 0.5rem; align-self: flex-start; max-width: 100%; margin-top: auto; padding-top: 1.1rem; color: var(--cobalt); font: 500 0.9rem/1.4 var(--sans); text-decoration: none; }
+.person-mail svg { flex: none; width: 1.9rem; height: 1.9rem; padding: 0.45rem; border-radius: 50%; background: var(--ice); color: var(--cobalt); transition: background 0.2s, color 0.2s; }
+.person-mail span { overflow-wrap: anywhere; }
+.person-mail:hover span { text-decoration: underline; }
+.person-mail:hover svg { background: var(--cobalt); color: #fff; }
 
 .team-sub { display: flex; align-items: center; gap: 0.75rem; margin: clamp(3.5rem, 7vw, 5rem) 0 1.4rem; font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); }
 .openings-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.25rem, 2.6vw, 2rem); }
