@@ -356,9 +356,12 @@ main :focus-visible { outline-color: var(--azure); }
 .pf-funder { margin: 0.15rem 0 0.35rem; color: var(--muted); font: 500 0.8rem/1.4 var(--sans); }
 .pf-project { margin: 0; font-size: 0.98rem; line-height: 1.45; }
 
-/* recognition */
-.pf-recog li { display: grid; grid-template-columns: 2.8rem minmax(0, 1fr); gap: 0.8rem; padding: 0.45rem 0; font-size: 0.98rem; line-height: 1.45; }
-.pf-yr { color: var(--cobalt); font: 600 0.8rem/1.75 var(--sans); font-variant-numeric: tabular-nums; }
+/* notable publications */
+.pf-pubs-block { margin-top: 1.4rem; }
+.pf-pubs { gap: 1.15rem; max-width: 52rem; }
+.pf-pubs .ref-title { font-size: 0.92rem; }
+.pf-pubs .ref-authors { margin: 0.2rem 0 0; color: var(--muted); font-size: 0.93rem; line-height: 1.45; }
+.pf-pubs .ref-journal { margin: 0.1rem 0 0; color: var(--cobalt); font-style: italic; font-size: 0.93rem; line-height: 1.45; }
 
 .dialog-close { position: absolute; top: 0.9rem; right: 0.9rem; width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--ice); color: var(--ink); cursor: pointer; }
 .dialog-close:hover { background: var(--sky); }
